@@ -1,0 +1,149 @@
+/* Navbar em cápsula flutuante. A estrutura e o comportamento são os mesmos da versão aprovada. */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 5;
+  padding-block: var(--space-3) 0;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-block-size: 4.25rem;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-6);
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  box-shadow: 0 10px 30px -18px rgb(15 40 33 / .35);
+}
+
+:root[data-theme="dark"] .navbar { background: #0f211c; }
+
+/* O contêiner da navbar ganha o recuo lateral do container, sem alterar a largura útil. */
+.site-header > .navbar { inline-size: min(100% - 2 * var(--gutter), var(--container) - 2 * var(--gutter)); }
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target);
+  text-decoration: none;
+}
+
+/* Logotipo oficial: a área visível descarta só a margem branca vazia do arquivo (5000 × 5000).
+   O símbolo ocupa x 484–4508 e y 816–4176; o enquadramento usa x 400–4600 e y 730–4260. */
+.logo {
+  --logo-height: 2.375rem;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  block-size: var(--logo-height);
+  aspect-ratio: 4200 / 3530;
+}
+
+.logo img {
+  position: absolute;
+  inset-block-start: -20.68%;
+  inset-inline-start: -9.524%;
+  inline-size: 119.048%;
+  max-inline-size: none;
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+/* No tema claro, o fundo branco do arquivo se funde à superfície sem alterar o verde do símbolo. */
+:root:not([data-theme="dark"]) .logo img { mix-blend-mode: multiply; }
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.theme-toggle { border-radius: 50%; }
+.theme-toggle__sun,
+[data-theme="dark"] .theme-toggle__moon { display: none; }
+[data-theme="dark"] .theme-toggle__sun { display: block; }
+
+.navbar__cta.button { min-block-size: 2.875rem; font-size: .8125rem; padding-inline-start: var(--space-5); }
+.navbar__cta .button__icon { inline-size: 2.125rem; block-size: 2.125rem; }
+
+.nav-links {
+  display: flex;
+  gap: clamp(.75rem, 1.8vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--target);
+  color: var(--text-muted);
+  font-size: var(--size-small);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+.nav-links a::after {
+  position: absolute;
+  inset: auto 0 .5rem;
+  block-size: 2px;
+  border-radius: 2px;
+  background: var(--gradient-badge);
+  content: "";
+  transform: scaleX(0);
+}
+
+.nav-links a:hover { color: var(--text); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-links a::after { transition: transform .2s ease; }
+}
+
+.desktop-nav, .desktop-action { display: none; }
+.mobile-menu summary { list-style: none; border-radius: 50%; }
+.mobile-menu summary::-webkit-details-marker { display: none; }
+.mobile-menu__close, .mobile-menu[open] .mobile-menu__open { display: none; }
+.mobile-menu[open] .mobile-menu__close { display: block; }
+
+.mobile-menu__panel {
+  position: absolute;
+  inset-inline: var(--gutter);
+  inset-block-start: calc(100% + var(--space-2));
+  max-block-size: calc(100dvh - 6rem);
+  overflow-y: auto;
+  padding-block: var(--space-3) var(--space-6);
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+  box-shadow: var(--shadow-float);
+}
+
+.mobile-menu .nav-links {
+  display: block;
+  margin-block-end: var(--space-5);
+}
+
+.mobile-menu .nav-links li { border-block-end: var(--stroke) solid var(--line); }
+.mobile-menu .nav-links a { min-block-size: 3rem; font-size: 1rem; }
+.mobile-menu .nav-links a::after { display: none; }
+.mobile-menu .navbar__cta.button { inline-size: 100%; justify-content: space-between; }
+
+@media (width < 64rem) {
+  body:has(.mobile-menu[open]) > :is(main, footer) { filter: blur(7px); }
+}
+
+@media (width < 30rem) {
+  .navbar { padding-inline-start: var(--space-4); }
+}
+
+@media (min-width: 64rem) {
+  .desktop-nav, .desktop-action { display: block; }
+  .mobile-menu { display: none; }
+}

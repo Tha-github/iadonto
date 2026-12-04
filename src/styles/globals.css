@@ -1,0 +1,214 @@
+@import "./tokens.css";
+@import "./navigation.css";
+@import "./hero.css";
+@import "./clinic-journey.css";
+@import "./commercial-details.css";
+@import "./simulation.css";
+@import "./conversion.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { overflow-x: clip; background: var(--page); }
+
+body {
+  margin: 0;
+  min-block-size: 100vh;
+  background: var(--top-light) no-repeat, var(--page);
+  color: var(--text);
+  font: var(--size-body)/var(--leading-body) var(--font-sans);
+}
+
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+button, summary { font: inherit; cursor: pointer; }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+[id] { scroll-margin-block-start: 6.5rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+.container {
+  inline-size: min(100%, var(--container));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Botões em pílula. O primário usa degradê da marca e um círculo com ícone. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-block-size: var(--target);
+  padding: var(--space-2) var(--space-5);
+  border: var(--stroke) solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: var(--size-small);
+  font-weight: var(--weight-bold);
+  letter-spacing: .01em;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button--primary {
+  min-block-size: 3.25rem;
+  padding-inline: var(--space-6) .4375rem;
+  background: var(--gradient-primary);
+  box-shadow: 0 3px 0 var(--button-lip), 0 12px 24px -14px rgb(18 77 65 / .7);
+  color: var(--button-text);
+  text-transform: uppercase;
+}
+
+.button--primary:hover { background: var(--gradient-primary-hover); }
+.button--primary:active { box-shadow: 0 1px 0 var(--button-lip); transform: translateY(2px); }
+
+.button__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.375rem;
+  block-size: 2.375rem;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--mint-900);
+}
+
+.button__icon .icon { inline-size: 1.125rem; block-size: 1.125rem; }
+:root[data-theme="dark"] .button--primary .button__icon { background: var(--night); color: var(--mint-300); }
+
+.button--secondary {
+  min-block-size: 3.25rem;
+  padding-inline: var(--space-6);
+  border-color: var(--control-line);
+  background: transparent;
+  color: var(--text);
+}
+
+.button--secondary:hover { border-color: var(--accent); background: var(--surface); }
+
+/* Pílula clara para fundos em degradê escuro. */
+.button--light {
+  min-block-size: 3.25rem;
+  padding-inline: var(--space-6) .4375rem;
+  background: linear-gradient(95deg, #fff 0%, #e4ece9 100%);
+  box-shadow: 0 3px 0 rgb(0 0 0 / .18);
+  color: var(--mint-900);
+  text-transform: uppercase;
+}
+
+.button--light .button__icon { background: var(--gradient-badge); color: var(--white); }
+.button--light:hover { background: linear-gradient(95deg, #fff 0%, #f2fffb 100%); }
+
+.button--icon {
+  inline-size: var(--target);
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.button--icon:hover { background: var(--surface); }
+.button:disabled { cursor: not-allowed; opacity: .55; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .button { transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+}
+
+.text-link {
+  color: var(--accent);
+  font-weight: var(--weight-bold);
+  text-decoration-thickness: .08em;
+  text-underline-offset: .22em;
+}
+
+.text-link:hover { text-decoration-thickness: .15em; }
+
+.icon { flex: none; inline-size: 1.125rem; block-size: 1.125rem; }
+
+.title-display {
+  font-size: var(--size-display);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.title-section {
+  font-size: var(--size-section);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+}
+
+.title-display em, .title-section em { color: var(--accent); font-style: normal; }
+.text-lead { font-size: var(--size-lead); }
+.text-lead, .text-body { color: var(--text-muted); }
+
+/* Selo de seção: pílula com anel. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: .4375rem var(--space-4) .4375rem var(--space-3);
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--panel);
+  color: var(--text-muted);
+  font-size: var(--size-eyebrow);
+  font-weight: var(--weight-bold);
+  letter-spacing: .12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  inline-size: .625rem;
+  block-size: .625rem;
+  border: 2.5px solid var(--mint-500);
+  border-radius: 50%;
+  content: "";
+}
+
+/* Medalhão de ícone com degradê e anel. */
+.badge-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  border-radius: 50%;
+  background: var(--gradient-badge);
+  box-shadow: 0 0 0 .375rem rgb(42 174 138 / .16);
+  color: var(--white);
+}
+
+:root[data-theme="dark"] .badge-icon { color: var(--night); }
+.badge-icon .icon { inline-size: 1.5rem; block-size: 1.5rem; stroke-width: 1.6; }
+
+.skip-link {
+  position: fixed;
+  z-index: 10;
+  inset: var(--space-3) auto auto var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--mint-900);
+  color: var(--white);
+}
+
+.skip-link:not(:focus) { clip-path: inset(50%); }
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (width < 30rem) {
+  .button--primary, .button--light { padding-inline-start: var(--space-4); font-size: .78125rem; letter-spacing: 0; }
+}

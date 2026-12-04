@@ -1,0 +1,262 @@
+/* Estrutura das seções: painéis claros e faixas neutras alternadas.
+   Cada seção com --tab projeta uma aba chanfrada sobre a anterior, criando a transição. */
+.section {
+  --section-bg: var(--panel);
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--section-space);
+  overflow-x: clip;
+  background: var(--section-bg);
+}
+
+.section--panel { --section-bg: var(--panel); }
+.section--band { --section-bg: var(--band); }
+
+.section--tab::before {
+  position: absolute;
+  inset-block-start: calc(-1.75rem + 1px);
+  inset-inline-start: 50%;
+  inline-size: min(30rem, 64%);
+  block-size: 1.75rem;
+  background: var(--section-bg);
+  clip-path: polygon(0 100%, 2.25rem 0, calc(100% - 2.25rem) 0, 100% 100%);
+  content: "";
+  translate: -50% 0;
+}
+
+.clinic-challenges.section--tab::before {
+  inset-block-start: -2.75rem;
+  inset-inline: 0;
+  inline-size: 100%;
+  block-size: calc(2.75rem + 1px);
+  clip-path: polygon(0 100%, clamp(0rem, 9vw, 10rem) 100%, clamp(1.25rem, 11vw, 12rem) 56%, 86% 56%, 89% 0, 100% 0, 100% 100%);
+  translate: none;
+}
+
+/* Medalhão com o logotipo sobre a junção entre o banner e o primeiro painel. */
+.section__medallion {
+  position: absolute;
+  inset-block-start: -1.25rem;
+  inset-inline-start: 50%;
+  inline-size: 4.75rem;
+  block-size: 4.75rem;
+  border-radius: 50%;
+  background: var(--mint-900) url("../../public/assets/logo2.png") center / cover no-repeat;
+  box-shadow: 0 0 0 .375rem rgb(42 174 138 / .22), var(--shadow-float);
+  translate: -50% -50%;
+}
+
+.clinic-challenges { padding-block-start: calc(var(--section-space) + 1rem); }
+
+.section-head {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  max-inline-size: 48rem;
+  margin: 0 auto var(--section-head-gap);
+  text-align: center;
+}
+
+.section-head .title-section { max-inline-size: 22ch; text-wrap: balance; }
+.section-head .text-lead { max-inline-size: 58ch; text-wrap: balance; }
+.section-head .text-body { max-inline-size: 62ch; text-wrap: pretty; }
+.section-head .eyebrow { margin-block-end: var(--space-1); }
+
+.section__cta { display: flex; justify-content: center; margin-block-start: clamp(var(--space-10), 5vw, var(--space-12)); }
+
+.section h3 {
+  color: var(--text);
+  font-size: 1.125rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+  letter-spacing: -.015em;
+}
+
+/* Problemas: cartões com medalhão sobreposto à borda superior e aba inferior. */
+.pillar-grid {
+  display: grid;
+  gap: calc(var(--space-10) + var(--space-2)) var(--space-5);
+  margin: 0;
+  padding: 2rem 0 0;
+  list-style: none;
+}
+
+.pillar {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: 3rem var(--space-6) var(--space-8);
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card-gradient);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.pillar::after {
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline-start: 50%;
+  inline-size: 3.5rem;
+  block-size: .3125rem;
+  border-radius: .375rem .375rem 0 0;
+  background: var(--gradient-badge);
+  content: "";
+  translate: -50% 0;
+}
+
+.pillar__badge { position: absolute; inset-block-start: -1.75rem; }
+.pillar h3 { text-wrap: balance; }
+.pillar p { max-inline-size: 32ch; text-wrap: pretty; }
+
+.section__conclusion {
+  max-inline-size: 56ch;
+  margin: clamp(var(--space-10), 5vw, var(--space-12)) auto 0;
+  color: var(--accent-strong);
+  font-size: var(--size-lead);
+  font-weight: var(--weight-semibold);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Passo a passo: título à esquerda e cartões numerados. */
+.process-layout {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.process-layout__head { margin-block-end: var(--space-4); }
+
+.process-layout__head .button,
+.features-layout__aside .button,
+.report-layout .section-head .button {
+  gap: var(--space-2);
+  padding-inline-start: var(--space-4);
+  font-size: .7rem;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.process-layout__head .button__icon,
+.features-layout__aside .button__icon,
+.report-layout .section-head .button__icon { inline-size: 2rem; block-size: 2rem; }
+
+.process-steps {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-8) var(--space-6);
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card-gradient);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.step-card::before {
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-start: var(--space-6);
+  inline-size: 4.5rem;
+  block-size: .375rem;
+  border-radius: 0 0 .375rem .375rem;
+  background: var(--gradient-badge);
+  content: "";
+}
+
+.step-card__badge {
+  margin-block-end: var(--space-2);
+  font-size: 1.5rem;
+  font-weight: var(--weight-heavy);
+}
+
+.step-card p.text-body { max-inline-size: 34ch; }
+
+
+
+/* Funcionalidades: destaque editorial e lista com ícones discretos. */
+.features-layout { display: grid; gap: clamp(var(--space-10), 5vw, var(--space-16)); }
+.features-layout__aside { display: grid; justify-items: center; gap: var(--space-8); }
+.features-layout__aside .section-head { margin-block-end: 0; }
+
+.feature-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-list > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  padding-block: var(--space-5);
+  border-block-end: var(--stroke) solid var(--line);
+}
+
+.feature-list > li:first-child { padding-block-start: 0; }
+
+.feature-list__icon {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: var(--stroke) solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.feature-list__icon .icon { inline-size: 1.25rem; block-size: 1.25rem; }
+.feature-list h3 { margin-block-end: var(--space-1); }
+
+@media (min-width: 36rem) {
+  .pillar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .process-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 48rem) {
+  .feature-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); }
+  .feature-list > li:nth-child(2) { padding-block-start: 0; }
+}
+
+@media (min-width: 64rem) {
+  .pillar-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  /* Grade 3 × 2: título e caminhos complementares à esquerda; os quatro passos ocupam as colunas 2 e 3. */
+  .process-layout { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; }
+  .process-layout__head { grid-column: 1; justify-items: start; margin: 0; padding-inline-end: var(--space-4); text-align: start; }
+  .process-layout__head .title-section { font-size: clamp(1.875rem, 2.8vw, 2.5rem); }
+  .process-steps { grid-column: 2 / span 2; }
+  .step-card { justify-items: start; text-align: start; }
+
+  .features-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); align-items: start; }
+  .features-layout__aside { justify-items: start; position: sticky; inset-block-start: 7rem; }
+  .features-layout__aside .section-head { justify-items: start; text-align: start; }
+  .feature-list { grid-template-columns: minmax(0, 1fr); }
+  .feature-list > li:nth-child(2) { padding-block-start: var(--space-5); }
+}
+
+@media (min-width: 80rem) {
+  .feature-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature-list > li:nth-child(2) { padding-block-start: 0; }
+}
+
+/* Cabeçalho alinhado à esquerda a partir do desktop. */
+@media (min-width: 64rem) {
+  .section-head--start { justify-items: start; margin-inline: 0; text-align: start; }
+}

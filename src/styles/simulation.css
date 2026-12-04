@@ -1,0 +1,207 @@
+/* Simulador: só a camada visual mudou. Campos, fórmulas e validações seguem iguais. */
+.clinic-simulator {
+  --simulation-negative: #9a3a2e;
+  --simulation-investment: #50746a;
+}
+
+[data-theme="dark"] .clinic-simulator {
+  --simulation-negative: #f8a395;
+  --simulation-investment: #8daea3;
+}
+
+.clinic-simulator__layout {
+  max-inline-size: 42rem;
+  margin-inline: auto;
+}
+
+.clinic-simulator__fields {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  margin: 0;
+  padding: clamp(var(--space-5), 3vw, var(--space-8));
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--card-gradient);
+  box-shadow: var(--shadow-card);
+}
+
+.clinic-simulator__fields legend {
+  float: left;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -.015em;
+}
+
+.clinic-simulator__fields legend + * { clear: left; }
+.clinic-simulator__results h3, .simulation-chart figcaption { margin: 0; padding: 0; font-size: 1.125rem; font-weight: var(--weight-semibold); }
+
+.clinic-simulator__field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(8rem, 34%, 9.5rem);
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding-block: var(--space-1);
+}
+
+.clinic-simulator__field label { font-size: var(--size-small); font-weight: var(--weight-semibold); }
+
+.clinic-simulator__input {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  padding-inline: var(--space-3);
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--page);
+  color: var(--text-muted);
+  font-size: var(--size-small);
+}
+
+.clinic-simulator__input:hover { border-color: var(--control-line); }
+.clinic-simulator__input:focus-within { border-color: var(--accent); outline: 2px solid var(--focus); outline-offset: 2px; }
+.clinic-simulator__input:has([aria-invalid="true"]) { border-color: var(--simulation-negative); }
+
+.clinic-simulator__input input {
+  min-inline-size: 0;
+  inline-size: 100%;
+  min-block-size: var(--target);
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--size-body);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.clinic-simulator__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-block-start: var(--space-3); }
+.clinic-simulator__actions .button { min-block-size: var(--target); }
+.clinic-simulator__actions .button--primary { padding-inline: var(--space-5); }
+.clinic-simulator__error { grid-column: 1 / -1; color: var(--simulation-negative); font-size: var(--size-small); }
+.clinic-simulator__muted, .clinic-simulator__note { color: var(--text-muted); font-size: var(--size-small); }
+.clinic-simulator__fields > .clinic-simulator__muted { margin-block-end: var(--space-2); }
+
+/* Resultados em painel escuro da marca, com cores locais para manter o contraste. */
+.clinic-simulator__dialog {
+  position: fixed;
+  inset: 0;
+  inline-size: min(42rem, calc(100% - 2rem));
+  max-block-size: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-panel);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--mint-900);
+  box-shadow: var(--shadow-float);
+}
+
+.clinic-simulator__dialog::backdrop { background: rgb(8 29 24 / .52); backdrop-filter: blur(6px); }
+html:has(.clinic-simulator__dialog[open]) { overflow-y: hidden; }
+
+.clinic-simulator__results-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.clinic-simulator__results-header .button { flex: none; color: var(--text); border-color: var(--control-line); }
+
+.clinic-simulator__results {
+  --text: var(--mint-50);
+  --text-muted: rgb(242 255 251 / .78);
+  --line: rgb(242 255 251 / .16);
+  --control-line: rgb(242 255 251 / .45);
+  --accent: var(--mint-300);
+  --surface: rgb(242 255 251 / .1);
+  --simulation-negative: #ffb4a6;
+  --simulation-investment: var(--mint-100);
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  padding: clamp(var(--space-5), 3vw, var(--space-8));
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--gradient-deep);
+  box-shadow: var(--shadow-float);
+  color: var(--text);
+}
+
+.clinic-simulator__results::after {
+  position: absolute;
+  inset: -6rem -6rem auto auto;
+  z-index: 0;
+  inline-size: 16rem;
+  aspect-ratio: 1;
+  border: 2rem solid rgb(127 227 198 / .08);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.clinic-simulator__results > * { position: relative; z-index: 1; }
+.clinic-simulator__results .text-body { color: var(--text-muted); }
+.clinic-simulator__funnel, .clinic-simulator__multiplier, .simulation-chart dl, .simulation-chart dd { margin: 0; }
+
+.clinic-simulator__funnel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-4);
+  border-block: var(--stroke) solid var(--line);
+}
+
+.clinic-simulator__funnel dt, .clinic-simulator__multiplier dt { color: var(--text-muted); font-size: var(--size-small); }
+
+.clinic-simulator__funnel dd, .clinic-simulator__multiplier dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.5rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.clinic-simulator__multiplier { padding-block-start: var(--space-4); border-block-start: var(--stroke) solid var(--line); }
+.clinic-simulator__multiplier dd { color: var(--accent); font-size: 1.875rem; }
+.clinic-simulator__note { max-inline-size: 68ch; margin: var(--space-8) auto 0; text-align: center; text-wrap: pretty; }
+.clinic-simulator__sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.simulation-chart { margin: 0; }
+.simulation-chart figcaption { margin-block-end: var(--space-3); }
+
+.simulation-chart__row {
+  --bar: var(--accent);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin-block-end: var(--space-3);
+  font-size: var(--size-small);
+}
+
+.simulation-chart__row--investment { --bar: var(--simulation-investment); }
+.simulation-chart__row--negative { --bar: var(--simulation-negative); }
+.simulation-chart__value { color: var(--text); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; }
+.simulation-chart__row--negative .simulation-chart__value { color: var(--simulation-negative); }
+
+.simulation-chart__track {
+  position: relative;
+  grid-column: 1 / -1;
+  block-size: .625rem;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+}
+
+.simulation-chart__track svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
+.simulation-chart__bar { fill: var(--bar); }
+.simulation-chart__zero { stroke: var(--control-line); stroke-width: 1px; }
+.simulation-chart__scale { display: flex; justify-content: space-between; gap: var(--space-2); color: var(--text-muted); font-size: .75rem; font-variant-numeric: tabular-nums; }

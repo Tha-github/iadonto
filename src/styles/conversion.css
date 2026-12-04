@@ -1,0 +1,221 @@
+/* Investimento: bloco único com preço em painel escuro e entregas ao lado. */
+.plan {
+  display: grid;
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  overflow: hidden;
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+  box-shadow: var(--shadow-float);
+}
+
+.plan__price {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-4);
+  padding: clamp(var(--space-8), 4vw, var(--space-12));
+  overflow: hidden;
+  background: var(--gradient-deep);
+  color: var(--mint-50);
+}
+
+
+.plan__label {
+  color: var(--mint-300);
+  font-size: var(--size-eyebrow);
+  font-weight: var(--weight-bold);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.plan__amount { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
+
+.plan__amount strong {
+  font-size: clamp(2.75rem, 5vw, 4.25rem);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan__amount span { color: rgb(242 255 251 / .8); font-weight: var(--weight-semibold); }
+
+.plan__conditions { display: grid; gap: var(--space-3); margin: var(--space-2) 0 var(--space-4); padding: 0; list-style: none; }
+.plan__conditions li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); color: rgb(242 255 251 / .88); }
+.plan__conditions strong { color: var(--white); }
+.plan__conditions .icon { margin-block-start: .2em; color: var(--mint-300); stroke-width: 2.2; }
+
+.plan__deliverables { display: grid; align-content: start; gap: var(--space-5); padding: clamp(var(--space-8), 4vw, var(--space-12)); }
+.plan__deliverables h3 { font-size: 1.25rem; font-weight: var(--weight-semibold); }
+.plan__deliverables .ring-list { gap: 0; }
+.plan__deliverables .ring-list > li { padding-block: var(--space-3); border-block-end: var(--stroke) solid var(--line); }
+.plan__deliverables .ring-list > li:last-child { border-block-end: 0; }
+.plan__deliverables .ring-list > li::before { inset-block-start: calc(var(--space-3) + .45em); }
+
+/* FAQ: itens independentes, alinhados à esquerda. */
+.faq__questions { display: grid; gap: var(--space-3); max-inline-size: 52rem; margin-inline: auto; }
+
+.faq__item {
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card-gradient);
+}
+
+.faq__item[open] { border-color: rgb(42 174 138 / .55); box-shadow: var(--shadow-card); }
+
+.faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-block-size: 3.75rem;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-6);
+  list-style: none;
+  font-weight: var(--weight-semibold);
+  text-align: start;
+}
+
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary:hover { color: var(--accent); }
+.faq__item summary:focus-visible { outline-offset: -2px; border-radius: var(--radius-card); }
+
+.faq__toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: var(--stroke) solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+}
+
+.faq__item[open] .faq__toggle { border-color: transparent; background: var(--gradient-badge); color: var(--white); }
+:root[data-theme="dark"] .faq__item[open] .faq__toggle { color: var(--night); }
+.faq__item[open] .faq__toggle .icon { transform: rotate(45deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq__toggle .icon { transition: transform .2s ease; }
+}
+
+.faq__answer { display: grid; justify-items: start; gap: var(--space-2); padding: 0 var(--space-6) var(--space-5); text-align: start; }
+
+/* CTA final: painel em degradê com arcos e chamada centralizada. */
+.conversion { padding-block: 0 clamp(var(--space-16), 8vw, var(--space-24)); }
+
+.conversion__panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-8);
+  padding: clamp(var(--space-12), 7vw, 5.5rem) clamp(var(--space-5), 6vw, var(--space-16));
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--gradient-deep);
+  box-shadow: var(--shadow-float);
+  color: var(--white);
+  text-align: center;
+}
+
+.conversion__panel .title-section { max-inline-size: 24ch; text-wrap: balance; }
+.conversion__panel .title-section em { color: var(--mint-300); }
+
+/* Footer em degradê, com cantos superiores arredondados e saliência central. */
+.site-footer { padding-block-start: 1.75rem; background: var(--panel); }
+
+.site-footer__body {
+  position: relative;
+  isolation: isolate;
+  --footer-mid: #165d4c;
+  padding-block: clamp(var(--space-16), 7vw, 5.5rem) var(--space-6);
+  border-radius: 2.5rem 2.5rem 0 0;
+  background: linear-gradient(100deg, #0f3d34 0%, #124d41 40%, #1c7a62 100%);
+  color: rgb(242 255 251 / .86);
+}
+
+:root[data-theme="dark"] .site-footer__body { --footer-mid: #0f3a30; background: linear-gradient(100deg, #0a221c 0%, #0f3a30 50%, #145a49 100%); }
+
+/* Saliência central acima da borda, com retorno ao início. */
+.site-footer__top {
+  position: absolute;
+  inset-block-start: -1.75rem;
+  inset-inline-start: 50%;
+  display: grid;
+  place-items: center;
+  inline-size: 7.5rem;
+  block-size: 2.75rem;
+  border-radius: 3rem 3rem 0 0;
+  background: var(--footer-mid);
+  color: var(--white);
+  translate: -50% 0;
+}
+
+.site-footer__top .icon { inline-size: 1.25rem; block-size: 1.25rem; margin-block-start: -.5rem; transform: rotate(180deg); }
+.site-footer__top:focus-visible { outline-color: var(--mint-300); }
+
+.site-footer__grid { display: grid; gap: var(--space-10); }
+.site-footer__brand { display: grid; justify-items: start; gap: var(--space-5); }
+.site-footer__brand p { max-inline-size: 38ch; }
+
+.site-footer__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: .375rem var(--space-5) .375rem var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  color: var(--mint-900);
+  font-weight: var(--weight-bold);
+  letter-spacing: .02em;
+  text-decoration: none;
+}
+
+.site-footer__badge .logo { --logo-height: 1.75rem; }
+.site-footer h2 { margin-block-end: var(--space-3); color: var(--white); font-size: 1.125rem; font-weight: var(--weight-semibold); }
+.site-footer ul { margin: 0; padding: 0; list-style: none; }
+
+.site-footer .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 2rem;
+  color: rgb(242 255 251 / .86);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+.site-footer .text-link:hover { color: var(--white); text-decoration: underline; }
+.site-footer .text-link:focus-visible, .site-footer .button:focus-visible { outline-color: var(--mint-300); }
+
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-block-start: var(--space-12);
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid rgb(242 255 251 / .18);
+  color: rgb(242 255 251 / .72);
+  font-size: var(--size-small);
+}
+
+.site-footer__legal ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+
+/* Rodapé mobile centralizado. */
+@media (width < 48rem) {
+  .site-footer__grid, .site-footer__grid > *, .site-footer__brand { justify-items: center; text-align: center; }
+  .site-footer__grid > * { display: grid; }
+  .site-footer__brand p { margin-inline: auto; }
+  .site-footer__legal { flex-direction: column; align-items: center; text-align: center; }
+  .site-footer__legal ul { justify-content: center; }
+}
+
+@media (min-width: 48rem) {
+  .plan { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+  .site-footer__grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr) minmax(0, 1fr); }
+}
