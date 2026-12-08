@@ -1,0 +1,43 @@
+# Proxy reverso da landing da IAdonto.
+# O Caddy emite e renova os certificados TLS automaticamente e redireciona HTTP para HTTPS.
+# Para receber avisos da autoridade certificadora, adicione no bloco global:
+#   email endereço-oficial-de-operações
+
+{
+	servers {
+		# Limita conexões lentas e cabeçalhos excessivos antes de chegar ao Next.js.
+		timeouts {
+			read_header 10s
+			idle 2m
+		}
+		max_header_size 16KB
+	}
+}
+
+# Alias permanente para o domínio oficial, sem www.
+www.iadonto.com.br {
+	redir https://iadonto.com.br{uri} permanent
+}
+
+iadonto.com.br {
+	encode zstd gzip
+
+	# A landing não recebe uploads nem formulários.
+	request_body {
+		max_size 64KB
+	}
+
+	# Recursos com hash no nome podem ficar em cache por um ano.
+	# O HTML mantém o Cache-Control do Next.js (no-store), porque cada resposta tem um nonce de CSP próprio.
+	# O Next.js usa Host e X-Forwarded-Proto para decidir indexação e HSTS. Por padrão, o Caddy
+	# repassa o Host original e reescreve X-Forwarded-Proto com o esquema real, ignorando o valor
+	# enviado pelo cliente enquanto `trusted_proxies` não estiver configurado.
+	reverse_proxy app:3000
+
+	header -Server
+
+	log {
+		output stdout
+		format json
+	}
+}

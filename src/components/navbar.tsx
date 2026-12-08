@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { product } from "@/config/product";
+import { servicePages } from "@/config/service-pages";
 import { landingContent } from "@/content/landing";
 import { Container, CtaLink, TextLink } from "./ui";
 import { Logo } from "./logo";
@@ -12,6 +13,7 @@ function NavLinks() {
       {landingContent.navigation.map(({ id, label }) => (
         <li key={id}><TextLink href={`/#${id}`}>{label}</TextLink></li>
       ))}
+      {servicePages.map(({ path, label }) => <li key={path}><TextLink href={path}>{label}</TextLink></li>)}
     </ul>
   );
 }

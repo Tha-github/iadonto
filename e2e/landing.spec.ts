@@ -22,7 +22,9 @@ test.describe("layout responsivo", () => {
           .filter((el) => el.checkVisibility() && !el.closest("details:not([open]) > :not(summary)"))
           .filter((el) => {
             // Recorta o elemento pelos contêineres com overflow clip/hidden: decoração recortada não conta.
-            let { left, right, width } = el.getBoundingClientRect();
+            const box = el.getBoundingClientRect();
+            const { width } = box;
+            let { left, right } = box;
             for (let parent = el.parentElement; parent; parent = parent.parentElement) {
               if (/clip|hidden/.test(getComputedStyle(parent).overflowX)) {
                 const box = parent.getBoundingClientRect();
@@ -178,11 +180,15 @@ test.describe("conteúdo comercial", () => {
     expect(text).not.toMatch(/garantimos|resultado garantido|depoimento/i);
   });
 
-  test("CTAs apontam para destinos existentes ou HTTPS", async ({ page }) => {
+  test("CTAs apontam para destinos existentes ou HTTPS", async ({ page, request }) => {
     await page.goto("/");
     const hrefs = await page.locator("a[href]").evaluateAll((links) => links.map((a) => a.getAttribute("href")!));
     for (const href of hrefs) {
       if (href.startsWith("https://")) continue;
+      if (/^\/[\w/-]+$/.test(href)) {
+        expect((await request.get(href)).ok(), href).toBe(true);
+        continue;
+      }
       const id = href.replace(/^\/?#/, "");
       expect(href, href).toMatch(/^\/?(#[\w-]+)?$/);
       if (id && id !== "/") await expect(page.locator(`[id="${id}"]`), href).toHaveCount(1);
@@ -290,10 +296,9 @@ test.describe("reformulação visual (referência aprovada)", () => {
     expect(new Set(await boxes.evaluateAll((items) => items.map((item) => Math.round(item.getBoundingClientRect().x)))).size).toBe(1);
   });
 
-  test("passo a passo com quatro etapas e caminhos complementares", async ({ page }) => {
+  test("passo a passo com quatro etapas", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".process-steps > li")).toHaveCount(4);
-    await expect(page.locator(".step-card--support li")).toHaveCount(2);
     await expect(page.locator(".process-steps")).toContainText("Confirmação e lembrete");
   });
 

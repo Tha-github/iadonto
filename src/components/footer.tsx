@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { product } from "@/config/product";
+import { servicePages } from "@/config/service-pages";
 import { landingContent } from "@/content/landing";
 import { Icon } from "./icon";
 import { Logo } from "./logo";
@@ -29,6 +30,7 @@ export function Footer() {
               <ul role="list">
                 {landingContent.navigation.map(({ id, label }) => <li key={id}><TextLink href={`/#${id}`}>{label}</TextLink></li>)}
                 <li><TextLink href="/#demonstracao">Demonstração</TextLink></li>
+                {servicePages.map(({ path, label }) => <li key={path}><TextLink href={path}>{label}</TextLink></li>)}
               </ul>
             </nav>
             {(whatsapp || socialLinks.length > 0) && (

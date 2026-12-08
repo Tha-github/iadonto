@@ -1,0 +1,47 @@
+# Uso: docker compose --env-file deploy/.env -f deploy/compose.yaml up -d --build
+name: iadonto
+
+services:
+  app:
+    image: iadonto-landing:${IMAGE_TAG:?Defina IMAGE_TAG, por exemplo a data ou o commit da versão}
+    build:
+      context: ..
+      args:
+        SITE_INDEXABLE: ${SITE_INDEXABLE:-false}
+        SITE_HSTS_ENABLED: ${SITE_HSTS_ENABLED:-false}
+        WHATSAPP_COMMERCIAL_NUMBER: ${WHATSAPP_COMMERCIAL_NUMBER:-}
+        WHATSAPP_DEMO_NUMBER: ${WHATSAPP_DEMO_NUMBER:-}
+    restart: unless-stopped
+    expose:
+      - "3000"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

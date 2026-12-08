@@ -135,7 +135,7 @@
 .mobile-menu .nav-links a::after { display: none; }
 .mobile-menu .navbar__cta.button { inline-size: 100%; justify-content: space-between; }
 
-@media (width < 64rem) {
+@media (width < 70rem) {
   body:has(.mobile-menu[open]) > :is(main, footer) { filter: blur(7px); }
 }
 
@@ -143,7 +143,10 @@
   .navbar { padding-inline-start: var(--space-4); }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 70rem) {
   .desktop-nav, .desktop-action { display: block; }
   .mobile-menu { display: none; }
+  .site-header > .navbar { padding-inline: clamp(.75rem, 2vw, 1.5rem); }
+  .nav-links { gap: clamp(.6rem, 1.2vw, 1.5rem); }
+  .nav-links a, .navbar__cta { white-space: nowrap; }
 }

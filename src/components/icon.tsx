@@ -28,6 +28,10 @@ const shapes = {
   sparkle: <path d="M12 3v4m0 10v4M3 12h4m10 0h4M6 6l2.5 2.5m7 7L18 18M6 18l2.5-2.5m7-7L18 6" />,
   chevronDown: <path d="m6 9 6 6 6-6" />,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  search: <><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5" /></>,
+  phone: <><rect x="6" y="2.5" width="12" height="19" rx="2.5" /><path d="M10 18.5h4m-3.5-13h3" /></>,
+  tooth: <path d="M12 4.2C8 1 4.2 3.7 4.2 8c0 2.6 1.4 4.1 2 7.2.5 2.9 1.1 5.8 2.7 5.8 1.5 0 1.1-6.2 3.1-6.2s1.6 6.2 3.1 6.2c1.6 0 2.2-2.9 2.7-5.8.6-3.1 2-4.6 2-7.2 0-4.3-3.8-7-7.8-3.8Z" />,
+  whatsapp: <><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.5l-4.4 1.2 1.2-4.3a8.5 8.5 0 1 1 15.8-4.4Z" /><path d="M9 8.5c-.6.6-.4 1.8.7 3.2.9 1.2 2.5 2.5 3.8 2.9 1 .3 1.8-.1 2-.8l-1.8-1.2-.8.8c-1.2-.6-2.1-1.6-2.7-2.8l.7-.7-1-1.8Z" /></>,
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof shapes;
