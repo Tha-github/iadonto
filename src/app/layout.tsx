@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
 import { GoogleAdsTag } from "@/components/google-ads-tag";
+import { WhatsappFloat } from "@/components/whatsapp-float";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { product } from "@/config/product";
@@ -33,6 +34,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <Navbar />
         {children}
         <Footer />
+        <WhatsappFloat />
       </body>
     </html>
   );

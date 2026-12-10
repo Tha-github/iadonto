@@ -150,3 +150,25 @@
   .nav-links { gap: clamp(.6rem, 1.2vw, 1.5rem); }
   .nav-links a, .navbar__cta { white-space: nowrap; }
 }
+
+/* Acesso ao WhatsApp, fixo em todas as páginas. A borda clara o separa do rodapé verde. */
+.whatsapp-float {
+  position: fixed;
+  z-index: 20;
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  inset-inline-end: 1rem;
+  display: grid;
+  place-items: center;
+  inline-size: 3.75rem;
+  block-size: 3.75rem;
+  border: 2px solid rgb(242 255 251 / .85);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #124d41, #1c7a62);
+  box-shadow: var(--shadow-float);
+  color: #fff;
+}
+.whatsapp-float:hover { background: linear-gradient(145deg, #0f3d34, #176752); }
+.whatsapp-float:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.whatsapp-float .icon { inline-size: 1.875rem; block-size: 1.875rem; }
+body:has(.mobile-menu[open]) .whatsapp-float { display: none; }
+@media (width < 48rem) { body:has(.whatsapp-float) .site-footer__body { padding-block-end: 5.5rem; } }
