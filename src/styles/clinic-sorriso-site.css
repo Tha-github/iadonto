@@ -66,7 +66,6 @@
 .clinic-sorriso-site__footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-inline-size: 86rem; margin: 0 auto; padding: 2rem clamp(1rem, 6vw, 6rem); background: #fff; }
 .clinic-sorriso-site__footer p, .clinic-sorriso-site__footer span { margin: 0; color: #4f675c; font-size: .75rem; }
 @media (width < 60rem) { .clinic-sorriso-site__header nav { display: none; } .clinic-sorriso-site__hero { grid-template-columns: 1fr; min-block-size: 50rem; } .clinic-sorriso-site__hero::before { inset: 0 0 40% 0; border-radius: 0 0 18% 0; } .clinic-sorriso-site__hero-copy { align-content: start; padding-block-start: 4rem; } .clinic-sorriso-site__hero h1 { font-size: clamp(3.6rem, 12vw, 6.5rem); } .clinic-sorriso-site__portrait { inset: 45% 19% 0 37%; } .clinic-sorriso-site__hero-aside { inset: 43% 4% auto auto; inline-size: 24%; } .clinic-sorriso-site__care { inset-block-end: 20%; } .clinic-sorriso-site__metrics { inset-inline: 4%; inset-block-end: 4%; inline-size: auto; } }
-@media (width < 42rem) { .clinic-sorriso-site__header { padding-inline: 1rem; } .clinic-sorriso-site__header-cta { padding-inline: .8rem; font-size: .7rem; } .clinic-sorriso-site__hero { min-block-size: 45rem; } .clinic-sorriso-site__hero-copy { padding-inline: 1.25rem; } .clinic-sorriso-site__hero h1 { font-size: clamp(3.4rem, 16vw, 5rem); } .clinic-sorriso-site__hero-aside { display: none; } .clinic-sorriso-site__portrait { inset: 47% 10% 0 29%; } .clinic-sorriso-site__care { inset-inline-end: 6%; inset-block-end: 18%; } .clinic-sorriso-site__metrics { grid-template-columns: repeat(3, 1fr); } .clinic-sorriso-site__metrics span { padding: .7rem .35rem; } .clinic-sorriso-site__metrics strong { font-size: .8rem; } .clinic-sorriso-site__metrics small { font-size: .55rem; } .clinic-sorriso-site__treatments { grid-template-columns: 1fr; } .clinic-sorriso-site__split { grid-template-columns: 1fr; gap: 1rem; } .clinic-sorriso-site__booking, .clinic-sorriso-site__footer { align-items: start; flex-direction: column; } }
 
 /* Seções editoriais do site demonstrativo. */
 .clinic-sorriso-site__menu-toggle { display: none; border: 0; background: transparent; color: var(--demo-ink); cursor: pointer; }
@@ -213,33 +212,106 @@
   .clinic-sorriso-site__final h2 { max-inline-size: 16ch; }
   .clinic-sorriso-site__footer > div:last-child { justify-items: start; text-align: start; }
 }
-@media (width < 42rem) {
-  .clinic-sorriso-site__header { position: relative; }
-  .clinic-sorriso-site__header-cta { padding: .55rem .7rem .55rem .8rem; }
-  .clinic-sorriso-site__header-cta .icon { display: none; }
-  .clinic-sorriso-site__hero { min-block-size: 47rem; }
-  .clinic-sorriso-site__hero-copy { padding-block-start: 3rem; }
-  .clinic-sorriso-site__hero h1 { font-size: clamp(3rem, 15vw, 5rem); }
-  .clinic-sorriso-site__portrait { inset: 48% 8% 0 24%; }
-  .clinic-sorriso-site__metrics { display: none; }
-  .clinic-sorriso-site__care { inset-block-end: 6%; }
-  .clinic-sorriso-site__benefit-grid, .clinic-sorriso-site__appliance-grid, .clinic-sorriso-site__plan-grid, .clinic-sorriso-site__treatment-grid, .clinic-sorriso-site__differentials { grid-template-columns: 1fr; }
-  .clinic-sorriso-site__treatment-photo { grid-column: auto; }
-  .clinic-sorriso-site__process ol { grid-template-columns: 1fr; }
-  .clinic-sorriso-site__process li { justify-items: start; text-align: start; }
-  .clinic-sorriso-site__map-art { min-block-size: 15rem; }
-  .clinic-sorriso-site__about-photo { min-block-size: 25rem; }
-  .clinic-sorriso-site__differentials > div { grid-template-columns: auto 1fr; }
-  .clinic-sorriso-site__final-actions { display: grid; }
-  .clinic-sorriso-site__final-actions .clinic-sorriso-site__action { justify-self: stretch; justify-content: space-between; }
-  .clinic-sorriso-site__footer nav { grid-template-columns: 1fr; }
-}
 
 @media (width < 60rem) {
   .clinic-sorriso-site__services { inset-inline: 4%; inset-block-end: 4%; inline-size: auto; }
 }
 
+/* Celular: mesma composição do desktop, mais comprida. Vale para a prévia e para o site demonstrativo. */
 @media (width < 42rem) {
-  .clinic-sorriso-site__services { inset-inline: 4%; inset-block-end: 4%; inline-size: auto; font-size: .72rem; }
-  .clinic-sorriso-site__care { inset-block-end: 23%; }
+  .clinic-sorriso-site__header { display: grid; grid-template-columns: 1fr auto; gap: .8rem; padding: .8rem 1rem; }
+  .clinic-sorriso-site__menu-toggle { display: none; }
+  .clinic-sorriso-site__header nav, .clinic-sorriso-site__header nav.is-open { position: static; order: 4; grid-column: 1 / -1; display: flex; flex-direction: row; justify-content: space-between; padding: 0; border: 0; box-shadow: none; }
+  .clinic-sorriso-site__header nav a { padding: .45rem 0; font-size: min(.7rem, 2.85vw); }
+  .clinic-sorriso-site__header-cta { padding: .5rem .6rem .5rem .9rem; font-size: .72rem; }
+
+  .clinic-sorriso-site__hero { grid-template-columns: 54fr 46fr; min-block-size: 154vw; }
+  .dentist-browser__banner { min-block-size: 158cqi; }
+  .clinic-sorriso-site__hero::before { inset: 0 43% 0 0; border-radius: 0 15% 29% 0 / 0 45% 70% 0; }
+  .dentist-browser__banner::before { inset-inline-end: 43%; }
+  .clinic-sorriso-site__hero-copy, .dentist-browser__intro { z-index: 2; align-content: start; gap: 2.6cqi; inline-size: auto; padding: 7cqi 1.5cqi 2cqi 4.5cqi; }
+  .dentist-browser__intro { inline-size: 54%; }
+  .clinic-sorriso-site__hero .clinic-sorriso-site__eyebrow, .dentist-browser__eyebrow { padding: .8cqi 1.6cqi; font-size: 2.15cqi; letter-spacing: .05em; white-space: nowrap; }
+  .clinic-sorriso-site__hero h1, .dentist-browser__headline { font-size: 7.6cqi; letter-spacing: -.06em; }
+  .clinic-sorriso-site__hero-copy > p:not(.clinic-sorriso-site__eyebrow), .dentist-browser__intro > p:nth-child(3) { max-inline-size: 43cqi; font-size: 3.3cqi; line-height: 1.4; }
+  .clinic-sorriso-site__hero .clinic-sorriso-site__action, .dentist-browser__intro .dentist-browser__cta { gap: 1.4cqi; padding: 2cqi 2cqi 2cqi 3cqi; font-size: 3cqi; white-space: nowrap; }
+  .clinic-sorriso-site__hero .clinic-sorriso-site__action .icon, .dentist-browser__intro .dentist-browser__cta .icon { inline-size: 5cqi; block-size: 5cqi; padding: .9cqi; }
+
+  .clinic-sorriso-site__location-card, .dentist-browser__location { gap: 1.7cqi; inline-size: 47cqi; max-inline-size: none; margin-block-start: 2cqi; padding: 2.8cqi; border-radius: 3cqi; font-size: 2.7cqi; }
+  .clinic-sorriso-site__location-card > small { font-size: 2.6cqi; line-height: 1.3; }
+  .clinic-sorriso-site__location-title, .dentist-browser__location-head { gap: 1.6cqi; line-height: 1.25; }
+  .clinic-sorriso-site__location-title svg, .dentist-browser__location-head > .icon { flex: none; inline-size: 7cqi; block-size: 7cqi; padding: 1.5cqi; border-radius: 1.5cqi; }
+  .clinic-sorriso-site__location-title small, .clinic-sorriso-site__location-label, .dentist-browser__location-head span, .dentist-browser__location-label { font-size: 2.1cqi; letter-spacing: .04em; }
+  .clinic-sorriso-site__location-title strong, .dentist-browser__location-head strong { font-size: 2.8cqi; }
+  .clinic-sorriso-site__search, .dentist-browser__search { gap: 1.2cqi; }
+  .clinic-sorriso-site__search span, .dentist-browser__search span { gap: 1cqi; padding: 1.5cqi; border-radius: 1.5cqi; font-size: 2.5cqi; white-space: nowrap; }
+  .clinic-sorriso-site__search span svg, .dentist-browser__search span .icon { flex: none; inline-size: 2.8cqi; block-size: 2.8cqi; }
+  .clinic-sorriso-site__search > svg, .dentist-browser__search > .icon { flex: none; inline-size: 7cqi; block-size: 7cqi; padding: 1.8cqi; border-radius: 1.5cqi; }
+
+  .clinic-sorriso-site__hero-aside, .dentist-browser__aside { display: block; inset: 7cqi 2.5cqi auto auto; inline-size: 36cqi; }
+  .clinic-sorriso-site__hero-aside strong, .dentist-browser__aside strong { font-size: 4.9cqi; margin-block-end: 1.5cqi; }
+  .clinic-sorriso-site__hero-aside p, .dentist-browser__aside p { margin: 0; font-size: 3cqi; }
+  .clinic-sorriso-site__care, .dentist-browser__care { inset: 42cqi 2.5cqi auto auto; gap: 1.5cqi; inline-size: 36cqi; font-size: 2.5cqi; }
+  .clinic-sorriso-site__care > div, .dentist-browser__care > div { padding-inline-start: 1.2cqi; }
+  .clinic-sorriso-site__care .icon, .dentist-browser__care .icon { inline-size: 5cqi; block-size: 5cqi; margin-inline-start: -1.2cqi; padding: 1cqi; }
+  .clinic-sorriso-site__portrait, .dentist-browser__portrait { inset: 35% -13% 0 43%; }
+  .clinic-sorriso-site__services, .dentist-browser__services { inset: auto 4cqi 4cqi; inline-size: auto; padding: 3cqi 1cqi; border-radius: 3cqi; font-size: 3.2cqi; }
+
+  .dentist-browser figcaption { padding: 1.8cqi 3cqi; font-size: 2.4cqi; }
+  .dentist-browser__window { gap: 1cqi; }
+  .dentist-browser__window i { inline-size: 1.6cqi; block-size: 1.6cqi; }
+  .dentist-browser__nav { flex-wrap: wrap; gap: 2.4cqi; padding: 3cqi 4cqi; }
+  .dentist-browser__brand { gap: 1.2cqi; font-size: 4.4cqi; }
+  .dentist-browser__brand .icon { inline-size: 5cqi; block-size: 5cqi; }
+  .dentist-browser__menu { order: 3; justify-content: space-between; inline-size: 100%; gap: 1cqi; font-size: 2.6cqi; }
+  .dentist-browser__actions { gap: 2cqi; font-size: 2.4cqi; }
+  .dentist-browser__actions > span:first-child .icon { inline-size: 3cqi; block-size: 3cqi; }
+  .dentist-browser__actions .dentist-browser__cta { gap: 1.2cqi; padding: 1.3cqi 1.5cqi 1.3cqi 2.4cqi; font-size: 2.6cqi; }
+  .dentist-browser__actions .dentist-browser__cta .icon { inline-size: 4cqi; block-size: 4cqi; padding: .8cqi; }
+
+  .clinic-sorriso-site__section-heading--split h2, .clinic-sorriso-site__process h2, .clinic-sorriso-site__plans h2 { font-size: 1.75rem; letter-spacing: -.05em; line-height: 1.05; }
+  .clinic-sorriso-site__plans > p:not(.clinic-sorriso-site__eyebrow) { margin-block: .8rem 0; }
+  .clinic-sorriso-site__orthodontia, .clinic-sorriso-site__appliances, .clinic-sorriso-site__process, .clinic-sorriso-site__treatments, .clinic-sorriso-site__plans, .clinic-sorriso-site__map, .clinic-sorriso-site__experience, .clinic-sorriso-site__faq { padding: 3.5rem 1rem; }
+  .clinic-sorriso-site__orthodontia-grid, .clinic-sorriso-site__appliance-grid, .clinic-sorriso-site__treatment-grid { margin-block-start: 2rem; }
+  .clinic-sorriso-site__benefit-grid, .clinic-sorriso-site__appliance-grid, .clinic-sorriso-site__treatment-grid, .clinic-sorriso-site__plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+  .clinic-sorriso-site__benefit-grid article, .clinic-sorriso-site__treatment-grid article, .clinic-sorriso-site__appliance-grid article { min-block-size: 0; padding: 1rem; }
+  .clinic-sorriso-site__appliance-grid article { grid-template-columns: 1fr auto; align-content: start; gap: .6rem; }
+  .clinic-sorriso-site__appliance-grid article > div { grid-area: 2 / 1 / auto / -1; }
+  .clinic-sorriso-site__benefit-grid h3, .clinic-sorriso-site__appliance-grid h3, .clinic-sorriso-site__treatment-grid h3 { font-size: 1rem; line-height: 1.25; }
+  .clinic-sorriso-site__appliance-grid p { margin-block-start: .4rem; }
+  .clinic-sorriso-site__benefit-grid p, .clinic-sorriso-site__appliance-grid p, .clinic-sorriso-site__treatment-grid p { font-size: .8rem; }
+  .clinic-sorriso-site__process ol { margin-block-start: 2.5rem; }
+  .clinic-sorriso-site__process li { align-content: start; padding-inline: .25rem; }
+
+  .clinic-sorriso-site__map { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+  .clinic-sorriso-site__map h2, .clinic-sorriso-site__about-copy h2, .clinic-sorriso-site__faq-copy h2, .clinic-sorriso-site__experience-title h2 { font-size: 1.5rem; letter-spacing: -.045em; line-height: 1.05; }
+  .clinic-sorriso-site__map p:not(.clinic-sorriso-site__eyebrow), .clinic-sorriso-site__faq-copy > p:not(.clinic-sorriso-site__eyebrow) { font-size: .85rem; }
+  .clinic-sorriso-site__map-art { min-block-size: 15rem; }
+  .clinic-sorriso-site__about { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .clinic-sorriso-site__about-photo { min-block-size: 0; }
+  .clinic-sorriso-site__about-photo h2 { inset: 2rem .9rem auto; font-size: 1.4rem; letter-spacing: -.045em; line-height: 1.05; }
+  .clinic-sorriso-site__about-photo img { inset: auto -35% 0; inline-size: 170%; max-inline-size: none; block-size: 72%; }
+  .clinic-sorriso-site__about-copy { padding: 2rem 1rem; }
+  .clinic-sorriso-site__about-copy h2 { margin-block-end: 1.5rem; }
+  .clinic-sorriso-site__differentials { grid-template-columns: 1fr; }
+  .clinic-sorriso-site__experience { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 1rem; }
+  .clinic-sorriso-site__experience-notes { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .clinic-sorriso-site__experience-notes article { padding: 1rem; }
+  .clinic-sorriso-site__experience-feature { min-block-size: 19rem; }
+  .clinic-sorriso-site__experience-feature figcaption { inset-inline: 1rem; }
+  .clinic-sorriso-site__experience-feature strong { font-size: 1.05rem; line-height: 1.2; }
+  .clinic-sorriso-site__faq { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 1rem; }
+  .clinic-sorriso-site__faq-copy .clinic-sorriso-site__action { gap: .4rem; padding: .55rem .6rem .55rem .8rem; font-size: .7rem; }
+  .clinic-sorriso-site__faq-item button { font-size: .8rem; line-height: 1.3; gap: .6rem; }
+  .clinic-sorriso-site__map .clinic-sorriso-site__eyebrow, .clinic-sorriso-site__about .clinic-sorriso-site__eyebrow, .clinic-sorriso-site__experience .clinic-sorriso-site__eyebrow, .clinic-sorriso-site__faq .clinic-sorriso-site__eyebrow { font-size: .62rem; letter-spacing: .06em; }
+
+  .clinic-sorriso-site__final { grid-template-columns: 58fr 42fr; min-block-size: 25rem; padding: 3rem 1rem; }
+  .clinic-sorriso-site__final h2 { font-size: 1.8rem; letter-spacing: -.05em; line-height: 1.02; }
+  .clinic-sorriso-site__final p:not(.clinic-sorriso-site__eyebrow) { font-size: .85rem; }
+  .clinic-sorriso-site__final-photo { position: absolute; inset: 22% -16% 0 auto; inline-size: 62%; block-size: auto; order: 0; }
+  .clinic-sorriso-site__final > div:first-child { position: relative; z-index: 1; }
+  .clinic-sorriso-site__final-actions { display: grid; justify-items: start; margin-block-start: 1.25rem; }
+  .clinic-sorriso-site__final-actions .clinic-sorriso-site__action { gap: .5rem; padding: .55rem .65rem .55rem .9rem; font-size: .72rem; }
+  .clinic-sorriso-site__final-actions .clinic-sorriso-site__action--outline { background: rgb(18 77 65 / .9); }
+  .clinic-sorriso-site__footer { align-items: start; flex-direction: column; }
 }
