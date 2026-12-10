@@ -309,13 +309,15 @@
 .demo-modal__close .icon { inline-size: 1.25rem; block-size: 1.25rem; }
 .demo-modal__loading { display: grid; place-items: center; min-block-size: 60vh; color: var(--text-muted); }
 @keyframes demo-modal-in { from { opacity: 0; } to { opacity: 1; } }
-@media (width < 48rem) {
-  .demo-modal__backdrop { padding: .5rem; }
-  .demo-modal { inline-size: 100%; block-size: calc(100dvh - 1rem); gap: .5rem; grid-template-rows: minmax(0, 1fr) auto; }
-  .demo-modal__chrome { grid-template-columns: auto minmax(0, 1fr); gap: .65rem; min-block-size: 2.75rem; padding: .5rem .7rem; }
+@media (width < 48rem), (height < 34rem) {
+  /* Tela cheia no celular: o botão de fechar fica na barra superior. */
+  .demo-modal__backdrop { padding: 0; }
+  .demo-modal { position: relative; inline-size: 100%; block-size: 100vh; block-size: 100dvh; grid-template-rows: minmax(0, 1fr); }
+  .demo-modal__frame { border: 0; border-radius: 0; }
+  .demo-modal__chrome { grid-template-columns: auto minmax(0, 1fr); gap: .65rem; min-block-size: 3.5rem; padding: .5rem 4rem .5rem .9rem; }
   .demo-modal__hint { display: none; }
   .demo-modal__address { font-size: .72rem; }
-  .demo-modal__close { inline-size: 3rem; block-size: 3rem; }
+  .demo-modal__close { position: absolute; inset-block-start: .375rem; inset-inline-end: .5rem; inline-size: 2.75rem; block-size: 2.75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .demo-modal__backdrop, .demo-modal__close { animation: none; transition: none; }
