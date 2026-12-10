@@ -1,86 +1,44 @@
 .dentist-hero { padding-block-end: var(--section-space); }
 .dentist-hero .title-display { max-inline-size: 18ch; }
-.dentist-quote { inline-size: min(100%, 23rem); margin-inline: auto; position: relative; }
-.dentist-quote::before {
+.dentist-hero__visual {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  block-size: clamp(24rem, 42vw, 38rem);
+  min-block-size: 0;
+  overflow: hidden;
+}
+.dentist-hero__visual::before {
   position: absolute;
-  inset: 5% -12% 12%;
   z-index: -1;
+  inset: 10% 8% 4%;
   border-radius: 50%;
-  background: radial-gradient(ellipse, var(--mint-300), transparent 68%);
-  opacity: .34;
+  background: radial-gradient(circle at 50% 35%, rgb(207 247 234 / .9), rgb(207 247 234 / 0) 68%);
   content: "";
 }
-.dentist-quote__device {
-  position: relative;
-  display: grid;
-  grid-template-rows: auto minmax(8rem, 1fr) auto;
-  min-block-size: 34rem;
-  background: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0) 0 0 / 14px 14px, var(--surface);
-  border: .45rem solid #17352d;
-  border-radius: 2rem;
-  padding: 0;
-  box-shadow: 0 0 0 1px #496b60, var(--shadow-float);
+.dentist-hero__visual::after {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  block-size: 30%;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0), var(--page) 90%);
+  content: "";
+  pointer-events: none;
 }
-.dentist-quote__camera { position: absolute; inset: .45rem auto auto 50%; transform: translateX(-50%); inline-size: 4rem; block-size: .55rem; border-radius: var(--radius-pill); background: #07120f; }
-.dentist-quote__header {
-  padding: 1.5rem 1rem .85rem;
-  border-radius: 1.5rem 1.5rem 0 0;
-  background: linear-gradient(145deg, #0f3d34, #124d41);
-  color: var(--mint-50);
-}
-.dentist-quote__header h2 { font-size: clamp(1.125rem, 2.5vw, 1.4rem); line-height: 1.2; margin-block: .15rem; }
-.dentist-quote__header p, .dentist-quote__progress { font-size: var(--size-small); }
-.dentist-quote__header p:first-child { color: var(--mint-300); font-weight: var(--weight-bold); }
-.dentist-quote__progress { display: flex; align-items: center; gap: var(--space-3); margin-block-start: var(--space-2); }
-.dentist-quote__progress progress { appearance: none; flex: 1; block-size: .35rem; border: 0; border-radius: var(--radius-pill); background: #42695d; accent-color: var(--mint-300); }
-.dentist-quote__progress progress::-webkit-progress-bar { border-radius: var(--radius-pill); background: #42695d; }
-.dentist-quote__progress progress::-webkit-progress-value { border-radius: var(--radius-pill); background: var(--mint-300); }
-.dentist-quote__progress progress::-moz-progress-bar { border-radius: var(--radius-pill); background: var(--mint-300); }
-.dentist-quote__log {
-  max-block-size: 13rem;
-  overflow: auto;
-  margin: 0;
-  padding: var(--space-3);
-}
-.dentist-quote__log ol {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.dentist-quote__log .phone__bubble { font-size: var(--size-small); overflow-wrap: anywhere; margin: 0; }
-.dentist-quote__log .phone__bubble--in { background: var(--panel); color: var(--text); }
-.dentist-quote__log .phone__bubble--out { background: var(--mint-100); color: var(--ink); }
-.dentist-quote__exchange { display: flex; align-self: stretch; flex-direction: column; align-items: start; gap: var(--space-2); }
-.dentist-quote__exchange .phone__bubble--out { align-self: end; }
-.dentist-quote__controls { padding: var(--space-3); border-top: 1px solid var(--line); border-radius: 0 0 1.5rem 1.5rem; background: var(--panel); }
-.dentist-quote__controls h3 { margin: 0 0 var(--space-2); }
-.dentist-quote__controls .button { min-block-size: 2.5rem; padding: .35rem .75rem; font-size: var(--size-small); }
-.dentist-quote__form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); }
-.dentist-quote__form input {
-  min-inline-size: 0;
+.dentist-hero__visual img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
   inline-size: 100%;
-  padding: .5rem .75rem;
-  border: 1px solid var(--control-line);
-  border-radius: var(--radius-pill);
-  font: inherit;
-  color: var(--text);
-  background: var(--canvas);
+  block-size: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 1.5rem 2rem rgb(18 77 65 / .15));
 }
-.dentist-quote__form [role="alert"] { grid-column: 1 / -1; font-size: var(--size-small); color: var(--text); }
-.dentist-quote__options { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.dentist-quote__reset.button { margin-block-start: var(--space-2); }
-.dentist-quote__summary { margin: 0 0 var(--space-3); }
-.dentist-quote__summary > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-2); padding-block: var(--space-1); border-bottom: 1px solid var(--line); }
-.dentist-quote__summary dt { grid-column: 1 / -1; font-weight: var(--weight-bold); font-size: var(--size-small); }
-.dentist-quote__summary dd { margin: 0; align-self: center; overflow-wrap: anywhere; }
-.dentist-quote__plan { margin-block-end: var(--space-2); }
-.dentist-quote__notebook-base { display: none; }
-.dentist-quote__privacy { max-inline-size: 50ch; margin: var(--space-3) auto 0; color: var(--text-muted); text-align: center; font-size: var(--size-small); }
-
+:root[data-theme="dark"] .dentist-hero__visual::before { background: radial-gradient(circle at 50% 35%, rgb(42 174 138 / .25), rgb(42 174 138 / 0) 68%); }
 .dentist-steps, .dentist-benefits__grid, .dentist-plans {
   display: grid;
   gap: var(--space-5);
@@ -140,7 +98,7 @@
 
 .dentist-example { display: grid; gap: var(--space-8); align-items: center; }
 .dentist-example .section-head { margin: 0 auto; }
-.dentist-example__cta { justify-self: center; }
+.dentist-example__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
 .dentist-final-cta__description { max-inline-size: 56ch; text-wrap: pretty; }
 
 .dentist-browser {
@@ -244,61 +202,16 @@
   }
   .dentist-example .section-head { grid-area: 2 / 1; margin-inline: 0; }
   .dentist-example .dentist-browser { grid-area: 1 / 2 / 5; }
-  .dentist-example__cta { grid-area: 3 / 1; justify-self: start; margin-block-start: var(--space-6); }
+  .dentist-example__actions { grid-area: 3 / 1; justify-content: flex-start; margin-block-start: var(--space-6); }
   .dentist-hero .hero__grid {
-    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
-    grid-template-rows: 1fr auto auto 1fr;
-    row-gap: 0;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    grid-template-rows: 1fr auto;
+    column-gap: clamp(var(--space-8), 5vw, var(--space-16));
+    row-gap: var(--space-5);
   }
-  .dentist-hero .hero__content { grid-area: 2 / 1; padding-block-end: 0; }
-  .dentist-hero .hero__actions { grid-area: 3 / 1; margin-block-start: var(--space-6); }
-  .dentist-hero .dentist-quote { grid-area: 1 / 2 / 5; }
-  .dentist-quote { inline-size: min(94%, 38rem); }
-  .dentist-quote__device {
-    min-block-size: 20rem;
-    border-width: .85rem .5rem .65rem;
-    border-radius: .9rem .9rem .3rem .3rem;
-  }
-  .dentist-quote__notebook-base {
-    position: relative;
-    display: block;
-    margin-inline: -7%;
-    block-size: clamp(3.2rem, 5vw, 4.4rem);
-    background: linear-gradient(180deg, #24443b 0%, #36594e 12%, #58786d 87%, #223f35 88%, #142a24 100%);
-    clip-path: polygon(6% 0, 94% 0, 100% 87%, 98% 100%, 2% 100%, 0 87%);
-  }
-  .dentist-quote__notebook-base::before {
-    position: absolute;
-    inset: 0 25% auto;
-    block-size: .23rem;
-    border-radius: 0 0 .3rem .3rem;
-    background: #102c24;
-    content: "";
-  }
-  .dentist-quote__notebook-keys {
-    position: absolute;
-    inset: 15% 17% 46%;
-    clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
-    background:
-      repeating-linear-gradient(90deg, transparent 0 5.5%, #557268 5.5% 6.25%),
-      repeating-linear-gradient(0deg, #132c25 0 19%, #557268 19% 25%);
-  }
-  .dentist-quote__notebook-trackpad {
-    position: absolute;
-    inset: 61% 39% 17%;
-    border: 1px solid #88a79b;
-    border-radius: .25rem;
-    background: #4a6a5e;
-  }
-  .dentist-quote__camera {
-    inset-block-start: -.55rem;
-    inline-size: .3rem;
-    block-size: .3rem;
-    background: #07120f;
-    box-shadow: 0 0 0 1px #4f7468;
-  }
-  .dentist-quote__header { padding-block-start: .9rem; border-radius: .3rem .3rem 0 0; }
-  .dentist-quote__controls { border-radius: 0; }
+  .dentist-hero .hero__content { grid-area: 1 / 1; padding-block-end: 0; }
+  .dentist-hero__visual { grid-area: 1 / 2 / 3; }
+  .dentist-hero .hero__actions { grid-area: 2 / 1; justify-content: flex-start; margin-block-start: 0; }
 }
 @media (width < 64rem) {
   #exemplo-site:focus-visible { outline: none; }
@@ -306,10 +219,12 @@
     outline: 2px solid var(--focus);
     outline-offset: 4px;
   }
-  .dentist-hero .hero__grid { row-gap: var(--space-5); }
-  .dentist-hero .hero__content .text-lead { display: none; }
-  .dentist-hero .dentist-quote { inline-size: min(86%, 21rem); }
-  .dentist-hero .dentist-quote__privacy { font-size: .6875rem; line-height: 1.4; }
+  .dentist-hero .hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "content" "visual" "actions"; row-gap: var(--space-5); }
+  .dentist-hero .hero__content { grid-area: content; }
+  .dentist-hero__visual { grid-area: visual; block-size: clamp(18rem, 76vw, 26rem); margin-block-start: calc(var(--space-2) * -1); }
+  .dentist-hero .hero__actions { grid-area: actions; }
+  /* A descrição permanece na primeira dobra também em telas menores. */
+  .dentist-hero .hero__content .text-lead { display: block; }
   .dentist-hero .hero__actions { justify-self: center; margin-block-start: 0; }
   .dentist-example .section-head { text-align: center; justify-items: center; }
   .dentist-example .section-head > * { margin-inline: auto; }
@@ -348,4 +263,48 @@
     border-inline-start: 1px dashed var(--control-line);
     content: "";
   }
+}
+
+/* Visualização completa da demonstração, isolada da landing page. */
+.dentist-demo-trigger { border: 0; cursor: pointer; }
+.dentist-example__actions .dentist-demo-trigger { justify-self: center; }
+.demo-modal__backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(.75rem, 3vw, 2rem);
+  background: rgb(7 18 15 / .48);
+  backdrop-filter: blur(8px);
+  animation: demo-modal-in .22s ease-out both;
+}
+.demo-modal { display: grid; justify-items: center; gap: var(--space-4); inline-size: min(82vw, 1200px); block-size: min(82vh, 980px); min-block-size: 0; }
+.demo-modal__frame { display: grid; grid-template-rows: auto minmax(0, 1fr); inline-size: 100%; min-block-size: 0; overflow: hidden; border: 1px solid rgb(255 255 255 / .2); border-radius: var(--radius-panel); background: var(--panel); box-shadow: 0 2rem 5rem rgb(0 0 0 / .42); }
+.demo-modal__chrome { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-4); min-block-size: 3.25rem; padding: .65rem 1rem; background: var(--night); color: var(--mint-50); }
+.demo-modal__window { display: flex; gap: .45rem; }
+.demo-modal__window i { inline-size: .7rem; block-size: .7rem; border-radius: 50%; background: var(--mint-300); }
+.demo-modal__window i:nth-child(2) { opacity: .65; }
+.demo-modal__window i:nth-child(3) { opacity: .4; }
+.demo-modal__address { min-inline-size: 0; overflow: hidden; padding: .4rem .75rem; border: 1px solid rgb(242 255 251 / .18); border-radius: var(--radius-pill); color: var(--mint-100); font-size: var(--size-small); text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.demo-modal__hint { color: rgb(242 255 251 / .68); font-size: .75rem; white-space: nowrap; }
+.demo-modal__viewport { min-block-size: 0; overflow: auto; overscroll-behavior: contain; scroll-behavior: smooth; background: #f5f4ec; }
+.demo-modal__viewport .clinic-sorriso-site { min-block-size: 100%; }
+.demo-modal__close { display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; border: 1px solid rgb(255 255 255 / .26); border-radius: 50%; background: var(--white); color: var(--night); box-shadow: var(--shadow-float); cursor: pointer; transition: transform .2s ease, background-color .2s ease; }
+.demo-modal__close:hover { transform: translateY(-2px); background: var(--mint-100); }
+.demo-modal__close:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.demo-modal__close .icon { inline-size: 1.25rem; block-size: 1.25rem; }
+.demo-modal__loading { display: grid; place-items: center; min-block-size: 60vh; color: var(--text-muted); }
+@keyframes demo-modal-in { from { opacity: 0; } to { opacity: 1; } }
+@media (width < 48rem) {
+  .demo-modal__backdrop { padding: .5rem; }
+  .demo-modal { inline-size: 92vw; block-size: min(82dvh, 760px); gap: .75rem; }
+  .demo-modal__chrome { grid-template-columns: auto minmax(0, 1fr); gap: .65rem; min-block-size: 2.75rem; padding: .5rem .7rem; }
+  .demo-modal__hint { display: none; }
+  .demo-modal__address { font-size: .72rem; }
+  .demo-modal__close { inline-size: 3rem; block-size: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-modal__backdrop, .demo-modal__close { animation: none; transition: none; }
+  .demo-modal__viewport { scroll-behavior: auto; }
 }

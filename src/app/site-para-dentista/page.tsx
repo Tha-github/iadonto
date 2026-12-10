@@ -5,7 +5,6 @@ import { dentistSitePage } from "@/config/service-pages";
 import { homeUrl } from "@/config/site";
 import { dentistSitePlans, dentistSiteSearch } from "@/content/dentist-site";
 import { DentistSite } from "@/sections/dentist-site";
-import "./dentist-site.css";
 
 const canonical = new URL(dentistSitePage.path, homeUrl).href;
 const { title, description, alt } = dentistSiteSearch;

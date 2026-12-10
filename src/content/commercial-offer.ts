@@ -5,12 +5,12 @@ export const monthlyPrice = money.format(pricing.monthlyFee);
 export const dailyAdsPrice = money.format(pricing.dailyAdsMinimum);
 
 export const planDeliverables = [
-  "Campanha de aquisição de novos pacientes na região da clínica",
-  "Atendimento administrativo por IA no WhatsApp, 24 horas por dia, com compreensão de áudios",
+  "Site profissional da clínica, responsivo e preparado para receber novos contatos",
+  "Google Meu Negócio: criação ou otimização do Perfil da Empresa no Google para facilitar a descoberta local",
+  "Inteligência artificial no WhatsApp para atendimento administrativo 24 horas, com compreensão de áudios",
   "Agendamento pelo Google Agenda, acompanhamento de interessados e lembretes de avaliações",
-  "Remarcação e cancelamento de avaliações agendadas pela IA, com encaminhamento à equipe quando necessário",
-  "Site profissional, criação ou otimização do Perfil da Empresa no Google e configuração de Instagram e Facebook",
-  "Cerca de 10 conteúdos mensais padronizados, adaptados à identidade da clínica",
+  "Remarcação e cancelamento de avaliações pela IA, com encaminhamento à equipe quando necessário",
+  "Google Ads para aquisição de novos pacientes na região da clínica",
   "Relatório mensal de resultados enviado pelo WhatsApp",
 ];
 

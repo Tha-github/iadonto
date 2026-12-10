@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { Icon } from "@/components/icon";
+import { useState } from "react";
 import { Button, Container } from "@/components/ui";
 import { SectionHead } from "@/components/section-head";
 import { SimulationComparison } from "@/components/simulation-comparison";
@@ -18,7 +17,6 @@ const counts = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
 
 export function ClinicSimulator() {
   const [values, setValues] = useState(initialValues);
-  const resultsDialog = useRef<HTMLDialogElement>(null);
   const parsed = simulationFieldKeys.map((field) => [field, parseSimulationValue(field, values[field])] as const);
   const result = parsed.every(([, value]) => value !== null)
     ? calculateClinicSimulation(Object.fromEntries(parsed) as SimulationInputs)
@@ -35,9 +33,7 @@ export function ClinicSimulator() {
           event.preventDefault();
           if (!result) {
             event.currentTarget.querySelector<HTMLInputElement>('input[aria-invalid="true"]')?.focus();
-            return;
           }
-          resultsDialog.current?.showModal();
         }}>
           <fieldset className="clinic-simulator__fields" aria-describedby="simulador-format">
             <legend>Dados da simulação</legend>
@@ -69,11 +65,9 @@ export function ClinicSimulator() {
             </div>
           </fieldset>
         </form>
-        <dialog ref={resultsDialog} className="clinic-simulator__dialog" aria-labelledby="simulador-resultados">
-          <div className="clinic-simulator__results">
+        <section className="clinic-simulator__results" aria-labelledby="simulador-resultados" aria-live="polite">
             <div className="clinic-simulator__results-header">
               <h3 id="simulador-resultados">Resultados estimados</h3>
-              <Button variant="icon" aria-label="Fechar resultados" onClick={() => resultsDialog.current?.close()}><Icon name="close" /></Button>
             </div>
             {result ? (
               <>
@@ -89,8 +83,7 @@ export function ClinicSimulator() {
               </>
             ) : <p className="text-body">Corrija os campos indicados para calcular os resultados.</p>}
             <p className="clinic-simulator__muted">O investimento inclui a mensalidade de {money.format(monthlyBaseCost)}, {advertisingDays} dias de anúncios e uma estimativa das tarifas do WhatsApp, que a Meta cobra à parte e variam conforme o uso.</p>
-          </div>
-        </dialog>
+        </section>
         <p className="clinic-simulator__note">
           Os resultados são hipotéticos e dependem das taxas de conversão e comparecimento, do ticket médio e de outros fatores.
           O saldo desconta apenas o investimento comercial. Custos clínicos, impostos e despesas operacionais ficam fora do cálculo.

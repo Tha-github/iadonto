@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { product } from "@/config/product";
 import { servicePages } from "@/config/service-pages";
 import { landingContent } from "@/content/landing";
-import { Container, CtaLink, TextLink } from "./ui";
+import { Container, TextLink } from "./ui";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
+import { NavbarCommercialLink } from "./navbar-commercial-link";
 import { ThemeToggle } from "./theme-toggle";
 
 function NavLinks() {
@@ -18,15 +18,6 @@ function NavLinks() {
   );
 }
 
-function CommercialLink() {
-  const whatsapp = product.links.whatsapp;
-  return (
-    <CtaLink href={whatsapp ?? "/#investimento"} className="navbar__cta">
-      {whatsapp ? "Fale com a IAdonto" : "Ver investimento"}
-    </CtaLink>
-  );
-}
-
 export function Navbar() {
   return (
     <header className="site-header">
@@ -35,11 +26,11 @@ export function Navbar() {
         <nav className="desktop-nav" aria-label="Navegação principal"><NavLinks /></nav>
         <div className="navbar__actions">
           <ThemeToggle />
-          <div className="desktop-action"><CommercialLink /></div>
+          <div className="desktop-action"><NavbarCommercialLink /></div>
           <MobileMenu>
             <Container>
               <nav aria-label="Navegação principal"><NavLinks /></nav>
-              <CommercialLink />
+              <NavbarCommercialLink />
             </Container>
           </MobileMenu>
         </div>

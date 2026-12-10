@@ -1,6 +1,5 @@
-import { Suspense } from "react";
 import { getImageProps } from "next/image";
-import { DentistQuote } from "@/components/dentist-quote";
+import { DentistDemoModal } from "@/components/dentist-demo-modal";
 import { FaqList } from "@/components/faq-list";
 import { Icon, type IconName } from "@/components/icon";
 import { SectionHead } from "@/components/section-head";
@@ -19,7 +18,7 @@ const benefits = [
   { title: "Design profissional", description: "Visual limpo, com a cara da sua clínica.", icon: "image" },
   { title: "Feito para celular", description: "Carrega rápido e se ajusta a qualquer tela.", icon: "phone" },
   { title: "WhatsApp em destaque", description: "Botão fixo e perguntas predefinidas para filtrar contatos. O atendimento por IA é um serviço separado.", icon: "chat" },
-  { title: "SEO básico", description: "Títulos, descrição e estrutura prontos para o Google.", icon: "search" },
+  { title: "SEO e AEO", description: "Estrutura semântica, títulos e respostas preparadas para busca e assistentes.", icon: "search" },
   { title: "Home e páginas de tratamento", description: "Páginas dedicadas a tratamentos como implante, clareamento e ortodontia, de acordo com o plano.", icon: "globe" },
   { title: "Privacidade e LGPD", description: "Aviso de privacidade e cuidado com os dados. A conformidade também depende das práticas da clínica.", icon: "shield" },
 ] satisfies { title: string; description: string; icon: IconName }[];
@@ -28,7 +27,7 @@ const process = [
   { title: "Conversa", description: "Você conta como funciona a clínica e quais tratamentos oferece." },
   { title: "Material", description: "Você envia logo, fotos e textos. Se precisar, ajudamos a escrever." },
   { title: "Primeira versão", description: "Você vê o site em um link de teste e pede ajustes." },
-  { title: "Publicação", description: "Publicamos no domínio, com WhatsApp e SEO configurados." },
+  { title: "Publicação", description: "Publicamos no domínio, com WhatsApp, SEO e AEO." },
 ];
 
 const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
@@ -47,7 +46,14 @@ function DemoPortrait() {
   return <img {...image} />;
 }
 
+function DentistHeroImage() {
+  // eslint-disable-next-line @next/next/no-img-element -- PNG transparente usado como recorte editorial do banner
+  return <img src={withBasePath("/assets/bannermobile.png")} alt="Dentista sorrindo com instrumentos odontológicos" width={1152} height={1373} decoding="async" fetchPriority="high" />;
+}
+
 export function DentistSite({ whatsapp }: { whatsapp: string | null }) {
+  const contactHref = (message: string) => whatsapp ? `${whatsapp}?text=${encodeURIComponent(message)}` : "#investimento";
+  const contactLabel = whatsapp ? "Conversar no WhatsApp" : "Ver investimento";
   return (
     <>
       <section className="hero dentist-hero" aria-labelledby="dentist-hero-title">
@@ -57,8 +63,8 @@ export function DentistSite({ whatsapp }: { whatsapp: string | null }) {
             <h1 id="dentist-hero-title" className="title-display">Site para dentista que gera pacientes, <em>não só visitas.</em></h1>
             <p className="text-lead">Preço fixo a partir de R$ 500, sem mensalidade obrigatória. Pronto em até 7 dias úteis, rápido no celular e com botão de WhatsApp em destaque.</p>
           </div>
-          <Suspense><DentistQuote whatsapp={whatsapp} /></Suspense>
-          <div className="hero__actions"><CtaLink href="#orcamento">Pedir orçamento</CtaLink><ButtonLink variant="secondary" href="#exemplo-site">Ver exemplo</ButtonLink></div>
+          <div className="dentist-hero__visual"><DentistHeroImage /></div>
+          <div className="hero__actions"><CtaLink href={contactHref("Olá! Quero pedir um orçamento para criação de site odontológico.")}>{contactLabel}</CtaLink><ButtonLink variant="secondary" href="#exemplo-site">Ver exemplo</ButtonLink></div>
         </Container>
       </section>
 
@@ -126,7 +132,10 @@ export function DentistSite({ whatsapp }: { whatsapp: string | null }) {
               <ul className="dentist-browser__services" role="list"><li>Implantes</li><li>Ortodontia</li><li>Clareamento</li></ul>
             </div>
           </figure>
-          <CtaLink className="dentist-example__cta" href="#orcamento">Quero o meu</CtaLink>
+          <div className="dentist-example__actions">
+            <CtaLink href={contactHref("Olá! Quero um site para minha clínica odontológica.")}>{contactLabel}</CtaLink>
+            <DentistDemoModal />
+          </div>
         </Container>
       </section>
 
@@ -141,7 +150,7 @@ export function DentistSite({ whatsapp }: { whatsapp: string | null }) {
         </Container>
       </section>
 
-      <section className="section section--panel section--tab" aria-labelledby="dentist-plans-title">
+      <section className="section section--panel section--tab" id="investimento" aria-labelledby="dentist-plans-title" tabIndex={-1}>
         <Container>
           <SectionHead id="dentist-plans-title" eyebrow="Investimento" title="Quanto custa" accent="custa">
             <p className="text-lead">Preço fixo, sem mensalidade obrigatória. Pague em 2x no Pix: metade na contratação e metade no mês seguinte.</p>
@@ -155,7 +164,7 @@ export function DentistSite({ whatsapp }: { whatsapp: string | null }) {
                 <p>2x de {money.format(plan.installment)} no Pix</p>
                 <ul><li>Home</li><li>{plan.pages}</li>{"featured" in plan && <li>Ajuda para criar o Perfil da Empresa no Google</li>}</ul>
                 <p>{plan.extra}</p>
-                <ButtonLink href="#orcamento" data-quote-plan={plan.id} aria-label={`Escolher ${plan.label}`} variant={"featured" in plan ? "light" : "primary"}>Escolher</ButtonLink>
+                <ButtonLink href={contactHref(`Olá! Tenho interesse no plano ${plan.label} para criação de um site odontológico.`)} aria-label={`${contactLabel}: ${plan.label}`} variant={"featured" in plan ? "light" : "primary"}>{contactLabel}</ButtonLink>
               </li>
             ))}
           </ul>
@@ -174,7 +183,7 @@ export function DentistSite({ whatsapp }: { whatsapp: string | null }) {
           <div className="conversion__panel">
             <h2 className="title-section" id="dentist-cta-title">Seu site <em>gerando pacientes</em></h2>
             <p className="dentist-final-cta__description">Quando alguém pesquisa um tratamento na sua região, seu site pode ser o primeiro contato com a clínica. Mostre os tratamentos que você oferece, transmita a confiança do seu atendimento e facilite o agendamento de uma avaliação pelo WhatsApp.</p>
-            <CtaLink variant="light" href="#orcamento">Pedir orçamento</CtaLink>
+            <CtaLink variant="light" href={contactHref("Olá! Quero um site para minha clínica odontológica.")}>{contactLabel}</CtaLink>
           </div>
         </Container>
       </section>

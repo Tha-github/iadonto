@@ -6,7 +6,7 @@ export const quoteQuestions = [
 ] as const;
 
 export const quoteLabels = ["Nome da clínica", "Tratamentos oferecidos", "Quantidade de tratamentos que desejo destacar", "Possui domínio próprio"] as const;
-export const quantityOptions = ["1 tratamento", "Até 3 tratamentos", "Até 10 tratamentos", "Ainda não sei"] as const;
+export const quantityOptions = ["1 Página", "Até 3 Páginas", "Até 10 Páginas", "Ainda não sei"] as const;
 export const domainOptions = ["Sim", "Não", "Não sei"] as const;
 export type QuoteStep = 0 | 1 | 2 | 3;
 export type QuoteAnswers = [string, string, string, string];

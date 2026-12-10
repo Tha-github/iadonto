@@ -1,7 +1,8 @@
 export const presenceChannels = [
-  { title: "Presença digital", items: ["Site profissional da clínica", "Criação ou otimização do Perfil da Empresa no Google", "Configuração do Instagram", "Configuração do Facebook"] },
-  { title: "Conteúdo", items: ["Cerca de 10 conteúdos mensais padronizados, adaptados à identidade da clínica"] },
-  { title: "Anúncios", items: ["Campanha de aquisição de novos pacientes"] },
+  { title: "Site profissional", items: ["Site profissional da clínica, responsivo e preparado para receber novos contatos"] },
+  { title: "Google Meu Negócio", items: ["Criação ou otimização do Perfil da Empresa no Google para facilitar a descoberta local"] },
+  { title: "Inteligência artificial", items: ["Atendimento administrativo pelo WhatsApp, 24 horas por dia, com agendamento de avaliações"] },
+  { title: "Google Ads", items: ["Campanha de aquisição de novos pacientes direcionada à região da clínica"] },
 ];
 
 // Conversa ilustrativa exibida no mockup. Não representa dados reais de pacientes.

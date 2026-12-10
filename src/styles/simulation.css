@@ -90,26 +90,7 @@
 .clinic-simulator__fields > .clinic-simulator__muted { margin-block-end: var(--space-2); }
 
 /* Resultados em painel escuro da marca, com cores locais para manter o contraste. */
-.clinic-simulator__dialog {
-  position: fixed;
-  inset: 0;
-  inline-size: min(42rem, calc(100% - 2rem));
-  max-block-size: calc(100dvh - 2rem);
-  margin: auto;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-panel);
-  overflow: auto;
-  overscroll-behavior: contain;
-  background: var(--mint-900);
-  box-shadow: var(--shadow-float);
-}
-
-.clinic-simulator__dialog::backdrop { background: rgb(8 29 24 / .52); backdrop-filter: blur(6px); }
-html:has(.clinic-simulator__dialog[open]) { overflow-y: hidden; }
-
 .clinic-simulator__results-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
-.clinic-simulator__results-header .button { flex: none; color: var(--text); border-color: var(--control-line); }
 
 .clinic-simulator__results {
   --text: var(--mint-50);
