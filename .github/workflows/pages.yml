@@ -34,6 +34,8 @@ jobs:
           SITE_INDEXABLE: ${{ vars.SITE_INDEXABLE }}
           WHATSAPP_COMMERCIAL_NUMBER: ${{ vars.WHATSAPP_COMMERCIAL_NUMBER }}
           WHATSAPP_DEMO_NUMBER: ${{ vars.WHATSAPP_DEMO_NUMBER }}
+          GOOGLE_ADS_ID: ${{ vars.GOOGLE_ADS_ID }}
+          GOOGLE_ADS_CONVERSION_LABEL: ${{ vars.GOOGLE_ADS_CONVERSION_LABEL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

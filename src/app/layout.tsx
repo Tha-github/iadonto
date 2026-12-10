@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
+import { GoogleAdsTag } from "@/components/google-ads-tag";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { product } from "@/config/product";
@@ -26,7 +27,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const nonce = await requestNonce();
   return (
     <html lang={product.locale} data-theme="light" className={manrope.variable} suppressHydrationWarning>
-      <head><script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeBootstrap }} /></head>
+      <head><script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeBootstrap }} /><GoogleAdsTag nonce={nonce} /></head>
       <body>
         <a className="skip-link" href="#inicio">Pular para o conteúdo</a>
         <Navbar />

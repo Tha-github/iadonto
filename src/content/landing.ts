@@ -8,7 +8,7 @@ export const landingContent = {
     eyebrow: "IA para clínicas odontológicas",
   },
   heroImage: {
-    src: "/assets/hero-banner.png",
+    src: "/assets/hero-banner.webp",
     width: 1546,
     height: 1017,
     alt: "Paciente sorrindo em uma cadeira odontológica",

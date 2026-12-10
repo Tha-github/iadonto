@@ -93,7 +93,7 @@
 .dentist-plan__price { color: var(--accent); font-size: clamp(1.95rem, 3vw, 3.15rem); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-title); line-height: 1.1; }
 .dentist-plan--featured .dentist-plan__price { color: var(--mint-300); }
 .dentist-plan ul { padding-inline-start: 1.25rem; margin-block: var(--space-2); }
-.dentist-plan .button { margin-block-start: auto; margin-block-end: 3px; justify-content: center; }
+.dentist-plan .button { margin-block-start: auto; margin-block-end: 3px; justify-content: center; padding-inline: var(--space-4); }
 .dentist-plan p:has(+ .button) { padding-block-end: var(--space-3); }
 
 .dentist-example { display: grid; gap: var(--space-8); align-items: center; }
@@ -102,6 +102,7 @@
 .dentist-final-cta__description { max-inline-size: 56ch; text-wrap: pretty; }
 
 .dentist-browser {
+  position: relative;
   container-type: inline-size;
   min-inline-size: 0;
   margin: 0;
@@ -114,6 +115,18 @@
 }
 
 .dentist-browser .icon { inline-size: 1.6cqi; block-size: 1.6cqi; }
+/* Cobre a prévia inteira para que o clique em qualquer ponto abra a demonstração. */
+.dentist-browser__open {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.dentist-browser__open:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
 .dentist-browser figcaption {
   display: grid;
   grid-template-columns: 1fr minmax(0, 2fr) 1fr;

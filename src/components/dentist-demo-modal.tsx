@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { ClinicSorrisoSite } from "@/components/clinic-sorriso-site";
 import { Icon } from "@/components/icon";
@@ -9,7 +9,7 @@ function getFocusable(container: HTMLElement) {
   return [...container.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter((element) => element.getClientRects().length > 0);
 }
 
-export function DentistDemoModal() {
+export function DentistDemoModal({ preview, action }: { preview: ReactNode; action: ReactNode }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -49,12 +49,27 @@ export function DentistDemoModal() {
     };
   }, [open]);
 
+  const triggerProps = {
+    type: "button" as const,
+    "aria-haspopup": "dialog" as const,
+    onPointerDown: () => { previousScrollRef.current = window.scrollY; },
+    onKeyDown: (event: ReactKeyboardEvent) => { if (event.key === "Enter" || event.key === " ") previousScrollRef.current = window.scrollY; },
+    onClick: () => setOpen(true),
+  };
+
   return (
     <>
-      <button ref={triggerRef} className="button button--primary dentist-demo-trigger" type="button" onPointerDown={() => { previousScrollRef.current = window.scrollY; }} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") previousScrollRef.current = window.scrollY; }} onClick={() => setOpen(true)}>
-        Ver exemplo
-        <span className="button__icon" aria-hidden="true"><Icon name="diagonal" /></span>
-      </button>
+      <figure className="dentist-browser">
+        {preview}
+        <button {...triggerProps} className="dentist-browser__open" aria-label="Abrir o site de exemplo da Clínica Sorriso" />
+      </figure>
+      <div className="dentist-example__actions">
+        {action}
+        <button ref={triggerRef} className="button button--primary dentist-demo-trigger" {...triggerProps}>
+          Ver exemplo
+          <span className="button__icon" aria-hidden="true"><Icon name="diagonal" /></span>
+        </button>
+      </div>
       {open && typeof document !== "undefined" && createPortal(
         <div className="demo-modal__backdrop">
           <div ref={dialogRef} className="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">

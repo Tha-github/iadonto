@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { product } from "@/config/product";
 import { servicePages } from "@/config/service-pages";
 import { landingContent } from "@/content/landing";
 import { Container, TextLink } from "./ui";
@@ -26,11 +27,11 @@ export function Navbar() {
         <nav className="desktop-nav" aria-label="Navegação principal"><NavLinks /></nav>
         <div className="navbar__actions">
           <ThemeToggle />
-          <div className="desktop-action"><NavbarCommercialLink /></div>
+          <div className="desktop-action"><NavbarCommercialLink whatsapp={product.links.whatsapp} /></div>
           <MobileMenu>
             <Container>
               <nav aria-label="Navegação principal"><NavLinks /></nav>
-              <NavbarCommercialLink />
+              <NavbarCommercialLink whatsapp={product.links.whatsapp} />
             </Container>
           </MobileMenu>
         </div>

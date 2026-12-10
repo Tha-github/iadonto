@@ -23,7 +23,7 @@ export function Footer() {
             <div className="site-footer__brand">
               <Link className="site-footer__badge" href="/#inicio" prefetch={false}><Logo decorative /><span>{product.brand}</span></Link>
               <p>{landingContent.description}</p>
-              <CtaLink href={whatsapp ?? "/#investimento"} variant="light">{whatsapp ? "Fale com a IAdonto" : "Ver investimento"}</CtaLink>
+              <CtaLink href={whatsapp ?? "/#investimento"} variant="light">Fale com a IAdonto</CtaLink>
             </div>
             <nav aria-label="Navegação do rodapé">
               <h2>Explore</h2>

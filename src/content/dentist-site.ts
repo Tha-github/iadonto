@@ -1,8 +1,20 @@
 export const dentistSitePlans = [
-  { id: "1", label: "1 Página", price: 500, installment: 250, pages: "Uma página de tratamento", extra: "Página extra: R$ 100." },
-  { id: "3", label: "Até 3 Páginas", price: 700, installment: 350, pages: "Até três páginas de tratamento", extra: "Páginas extras: R$ 100 cada." },
-  { id: "10", label: "Até 10 Páginas", price: 800, installment: 400, pages: "Até dez páginas de tratamento", extra: "Páginas extras: cerca de R$ 33 cada.", featured: true },
+  { id: "1", label: "1 Página", price: 500, installment: 250, pages: "Uma página de tratamento" },
+  { id: "3", label: "Até 3 Páginas", price: 700, installment: 350, pages: "Até três páginas de tratamento" },
+  { id: "10", label: "Até 10 Páginas", price: 800, installment: 400, pages: "Até dez páginas de tratamento", featured: true },
 ] as const;
+
+// Benefícios incluídos em todos os planos.
+export const dentistSitePlanBenefits = [
+  "Design com a identidade da clínica",
+  "SEO para o Google",
+  "AEO para assistentes de IA",
+  "Feito para celular e carregamento rápido",
+  "Botão de WhatsApp em destaque",
+  "Aviso de privacidade (LGPD)",
+  "Publicação em até 7 dias úteis",
+] as const;
+
 
 export const dentistSiteQuestions = [
   { question: "Quanto custa um site para dentista?", answer: "Os sites possuem valores fixos de R$ 500, R$ 700 ou R$ 800, dependendo da quantidade de páginas de tratamento desejadas." },
