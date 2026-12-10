@@ -1,0 +1,37 @@
+/* Banner da Clínica Sorriso. As medidas seguem a largura do próprio banner (cqi),
+   então a prévia e o site demonstrativo têm o mesmo desenho. */
+.demo-hero { container-type: inline-size; background: linear-gradient(180deg, #fff, #e9f8f2); color: #124d41; }
+.demo-hero__inner { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, .72fr); align-items: end; gap: 2cqi; overflow: hidden; padding: 1cqi 6cqi 0; }
+.demo-hero__copy { display: grid; justify-items: start; align-self: center; gap: 2cqi; padding-block: 2cqi 5cqi; }
+.demo-hero :is(p, h1, ul) { margin: 0; padding: 0; }
+.demo-hero .demo-hero__eyebrow { display: inline-flex; align-items: center; gap: .8em; padding: .55em 1.1em; border: 1px solid #d9e4dd; border-radius: 999px; background: #fff; color: #45645a; font-size: max(.6rem, 1.1cqi); font-weight: 700; letter-spacing: .1em; line-height: 1.4; text-transform: uppercase; }
+.demo-hero__eyebrow::before { inline-size: .55em; block-size: .55em; border-radius: 50%; background: #2aae8a; content: ""; }
+.demo-hero .demo-hero__title { color: #0f2b24; font-size: 4.9cqi; font-weight: 600; letter-spacing: -.05em; line-height: 1.04; }
+.demo-hero__title em { display: block; color: #17705a; font-style: normal; }
+.demo-hero .demo-hero__lead { max-inline-size: 36ch; color: #45645a; font-size: max(.75rem, 1.65cqi); line-height: 1.55; text-wrap: balance; }
+.demo-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 2.4cqi; margin-block-start: .6cqi; }
+.demo-hero .demo-hero__cta { display: inline-flex; align-items: center; justify-self: auto; gap: .8em; padding: .5em .5em .5em 1.35em; border-radius: 999px; background: #124d41; color: #fff; font-size: max(.72rem, 1.4cqi); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.demo-hero a.demo-hero__cta:hover { background: #17705a; }
+.demo-hero .demo-hero__cta .icon { box-sizing: border-box; inline-size: 2.5em; block-size: 2.5em; padding: .6em; border-radius: 50%; background: #fff; color: #124d41; }
+.demo-hero .demo-hero__link { padding: 0; border-radius: 0; background: none; color: #17705a; font-size: max(.72rem, 1.4cqi); font-weight: 700; text-decoration: underline; text-underline-offset: .35em; white-space: nowrap; }
+.demo-hero .demo-hero__link .icon { display: none; }
+.demo-hero .demo-hero__services { display: flex; flex-wrap: wrap; gap: .6em 1.8em; margin-block-start: 1.4cqi; list-style: none; color: #45645a; font-size: max(.7rem, 1.3cqi); font-weight: 600; }
+.demo-hero__services li { display: inline-flex; align-items: center; gap: .5em; }
+.demo-hero .demo-hero__services .icon { inline-size: 1.2em; block-size: 1.2em; color: #2aae8a; }
+.demo-hero__portrait { position: relative; display: grid; justify-items: center; align-items: end; block-size: 44cqi; }
+.demo-hero__portrait::before { position: absolute; z-index: -1; inset-block-end: -3cqi; inset-inline-start: 50%; inline-size: 37cqi; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(180deg, #bff0df, #dff6ed); transform: translateX(-50%); content: ""; }
+.demo-hero__portrait img { display: block; inline-size: auto; max-inline-size: none; block-size: 44cqi; }
+
+/* Estreito: tudo centralizado, com a foto abaixo, como no banner da IAdonto. */
+@container (width < 36rem) {
+  .demo-hero__inner { grid-template-columns: minmax(0, 1fr); gap: 7cqi; padding: 8cqi 6cqi 0; }
+  .demo-hero__copy { justify-items: center; gap: 5cqi; padding: 0; text-align: center; }
+  .demo-hero .demo-hero__eyebrow { font-size: max(.6rem, 2.7cqi); }
+  .demo-hero .demo-hero__title { font-size: 10.6cqi; }
+  .demo-hero .demo-hero__lead { font-size: max(.8rem, 4.1cqi); }
+  .demo-hero__actions { flex-direction: column; gap: 4.5cqi; margin: 0; }
+  .demo-hero .demo-hero__cta, .demo-hero .demo-hero__link { font-size: max(.8rem, 3.8cqi); }
+  .demo-hero .demo-hero__services { justify-content: center; margin: 0; gap: .5em 1.2em; font-size: max(.7rem, 3.2cqi); }
+  .demo-hero__portrait, .demo-hero__portrait img { block-size: 92cqi; }
+  .demo-hero__portrait::before { inline-size: 80cqi; inset-block-end: -8cqi; }
+}

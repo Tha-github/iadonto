@@ -1,4 +1,5 @@
 import { getImageProps } from "next/image";
+import { ClinicSorrisoHero } from "@/components/clinic-sorriso-hero";
 import { DentistDemoModal } from "@/components/dentist-demo-modal";
 import { FaqList } from "@/components/faq-list";
 import { Icon, type IconName } from "@/components/icon";
@@ -111,30 +112,11 @@ export function DentistSite({ whatsapp }: { whatsapp: string | null }) {
                 <span className="dentist-browser__cta">Agendar <Icon name="arrow" /></span>
               </div>
             </div>
-            <div className="dentist-browser__banner">
-              <div className="dentist-browser__intro">
-                <p className="dentist-browser__eyebrow">Odontologia especializada</p>
-                <p className="dentist-browser__headline">Seu sorriso <em>alinhado com</em> qualidade<span>.</span></p>
-                <p>Uma clínica odontológica preparada para cuidar do seu sorriso com atenção, tecnologia e conforto.</p>
-                <span className="dentist-browser__cta">Agendar pelo WhatsApp <Icon name="whatsapp" /></span>
-                <div className="dentist-browser__location">
-                  <div className="dentist-browser__location-head"><Icon name="location" /><div><span>Nossa localização</span><strong>Encontre a Clínica Sorriso</strong></div></div>
-                  <span className="dentist-browser__location-label">Sua cidade ou bairro</span>
-                  <div className="dentist-browser__search"><span><Icon name="search" />Ex.: Centro, São Paulo</span><Icon name="arrow" /></div>
-                  <p>Encontre um atendimento perto de você.</p>
-                </div>
-              </div>
-              <div className="dentist-browser__portrait"><DemoPortrait /></div>
-              <div className="dentist-browser__aside">
-                <strong>Especialistas em ortodontia.</strong>
-                <p>Atendimento personalizado para cuidar da saúde e da beleza do seu sorriso.</p>
-              </div>
-              <div className="dentist-browser__care">
-                <div aria-hidden="true"><Icon name="person" /><Icon name="person" /><Icon name="person" /></div>
-                <p><strong>Cuidado próximo</strong><br />Para toda a família</p>
-              </div>
-              <ul className="dentist-browser__services" role="list"><li>Implantes</li><li>Ortodontia</li><li>Clareamento</li></ul>
-            </div>
+            <ClinicSorrisoHero
+              title="p"
+              image={<DemoPortrait />}
+              actions={<><span className="demo-hero__cta">Agendar pelo WhatsApp<Icon name="whatsapp" /></span><span className="demo-hero__link">Ver tratamentos</span></>}
+            />
             </>}
           />
         </Container>

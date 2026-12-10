@@ -153,59 +153,6 @@
 .dentist-browser__cta { display: inline-flex; align-items: center; gap: .8cqi; border-radius: var(--radius-pill); padding: .62cqi .85cqi .62cqi 1.2cqi; background: var(--mint-900); color: var(--mint-50); font-size: 1.18cqi; font-weight: var(--weight-heavy); white-space: nowrap; }
 .dentist-browser__cta .icon { inline-size: 2cqi; block-size: 2cqi; padding: .36cqi; border-radius: 50%; background: var(--mint-300); color: var(--mint-900); }
 
-.dentist-browser__banner {
-  position: relative;
-  isolation: isolate;
-  min-block-size: 55cqi;
-  overflow: hidden;
-  background: radial-gradient(ellipse at 90% 8%, var(--mint-500), transparent 63%), linear-gradient(145deg, var(--mint-900), #176752);
-}
-.dentist-browser__banner::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0 45% 0 0;
-  background: radial-gradient(ellipse at 86% 13%, var(--mint-100), transparent 55%), var(--mint-50);
-  border-radius: 0 15% 29% 0 / 0 45% 70% 0;
-  content: "";
-}
-.dentist-browser__banner::after {
-  position: absolute;
-  z-index: -1;
-  inset: 13% -9% auto auto;
-  inline-size: 43cqi;
-  aspect-ratio: 1;
-  border: 1px solid rgb(242 255 251 / .18);
-  border-radius: 50%;
-  box-shadow: 0 0 0 3.2cqi rgb(242 255 251 / .05), 0 0 0 7cqi rgb(242 255 251 / .04);
-  content: "";
-}
-.dentist-browser__intro { position: relative; z-index: 1; display: grid; justify-items: start; gap: 1.25cqi; inline-size: 44%; padding: 4.6cqi 1.5cqi 2.1cqi 4cqi; }
-.dentist-browser__eyebrow { padding: .4cqi .9cqi; border: 1px solid rgb(18 77 65 / .17); border-radius: var(--radius-pill); color: var(--mint-900); font-size: 1.05cqi; font-weight: var(--weight-heavy); letter-spacing: .08em; text-transform: uppercase; }
-.dentist-browser__headline { color: var(--mint-900); font-size: 5.05cqi; font-weight: var(--weight-heavy); letter-spacing: -.055em; line-height: .99; }
-.dentist-browser__headline em { display: block; color: var(--green-700); font-style: normal; }
-.dentist-browser__headline span { color: var(--mint-500); }
-.dentist-browser__intro > p:nth-child(3) { max-inline-size: 30cqi; color: #39544c; font-size: 1.42cqi; line-height: 1.45; }
-
-.dentist-browser__location { display: grid; gap: .6cqi; inline-size: 100%; max-inline-size: 34cqi; margin-block-start: .35cqi; padding: 1.2cqi; border-radius: 1.35cqi; background: var(--white); box-shadow: 0 1cqi 2.5cqi rgb(18 77 65 / .12); font-size: 1.12cqi; line-height: 1.3; }
-.dentist-browser__location-head { display: flex; align-items: center; gap: .7cqi; }
-.dentist-browser__location-head > .icon { inline-size: 2.7cqi; block-size: 2.7cqi; padding: .58cqi; border-radius: .52cqi; background: var(--mint-100); }
-.dentist-browser__location-head span, .dentist-browser__location-label { display: block; color: #45645a; font-size: .95cqi; font-weight: var(--weight-heavy); letter-spacing: .075em; text-transform: uppercase; }
-.dentist-browser__search { display: flex; justify-content: space-between; align-items: center; gap: .55cqi; }
-.dentist-browser__search span { flex: 1; display: flex; align-items: center; gap: .55cqi; padding: .55cqi; border: 1px solid var(--mint-100); border-radius: .5cqi; background: var(--mint-50); color: #45645a; }
-.dentist-browser__search > .icon { padding: .5cqi; inline-size: 2.6cqi; block-size: 2.6cqi; border-radius: .5cqi; background: var(--mint-900); color: var(--white); }
-
-.dentist-browser__portrait { position: absolute; inset: 24% 15% 0 39%; pointer-events: none; }
-.dentist-browser__portrait img { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; object-position: center bottom; }
-.dentist-browser__aside { position: absolute; z-index: 1; inset: 6% 5% auto auto; inline-size: 30%; color: var(--mint-50); }
-.dentist-browser__aside strong { display: block; max-inline-size: 13ch; font-size: 2.65cqi; line-height: 1.06; margin-block-end: .65cqi; }
-.dentist-browser__aside p { max-inline-size: 28ch; font-size: 1.2cqi; line-height: 1.4; }
-.dentist-browser__care { position: absolute; z-index: 1; inset: auto 4% 26% auto; display: flex; align-items: center; gap: .65cqi; color: var(--mint-50); font-size: .95cqi; line-height: 1.35; }
-.dentist-browser__care > div { display: flex; padding-inline-start: .46cqi; }
-.dentist-browser__care .icon { inline-size: 2.1cqi; block-size: 2.1cqi; margin-inline-start: -.46cqi; padding: .4cqi; border: 1px solid var(--mint-50); border-radius: 50%; background: var(--mint-900); }
-.dentist-browser__care .icon:nth-child(2) { background: var(--mint-300); color: var(--mint-900); }
-.dentist-browser__services { position: absolute; z-index: 2; inset: auto 4% 5% auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); inline-size: 41%; margin: 0; padding: 1.5cqi .8cqi; list-style: none; border: 1px solid rgb(127 227 198 / .25); border-radius: 1.35cqi; background: rgb(18 77 65 / .96); color: var(--mint-300); box-shadow: 0 .8cqi 2.5cqi rgb(7 18 15 / .24); font-size: 1.28cqi; font-weight: var(--weight-heavy); text-align: center; }
-.dentist-browser__services li + li { border-inline-start: 1px solid rgb(127 227 198 / .3); }
-
 
 @media (min-width: 64rem) {
   .dentist-example {

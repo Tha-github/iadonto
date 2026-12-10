@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type MouseEvent, type ReactNode } from "react";
+import { ClinicSorrisoHero } from "@/components/clinic-sorriso-hero";
 import { Icon } from "@/components/icon";
 import { withBasePath } from "@/config/site";
 
@@ -38,9 +39,13 @@ export function ClinicSorrisoSite() {
       </header>
 
       <main>
-        <section className="clinic-sorriso-site__hero" id="clinica-sorriso-inicio" aria-labelledby="clinic-sorriso-title">
-          <div className="clinic-sorriso-site__hero-copy"><p className="clinic-sorriso-site__eyebrow">Odontologia especializada</p><h1 id="clinic-sorriso-title">Seu sorriso <em>alinhado com</em> qualidade<span>.</span></h1><p>Uma clínica odontológica preparada para cuidar do seu sorriso com atenção, tecnologia e conforto.</p><DemoAnchor icon="whatsapp">Agendar pelo WhatsApp</DemoAnchor><div className="clinic-sorriso-site__location-card"><div className="clinic-sorriso-site__location-title"><Icon name="location" /><span><small>Nossa localização</small><strong>Encontre a Clínica Sorriso</strong></span></div><span className="clinic-sorriso-site__location-label">Sua cidade ou bairro</span><div className="clinic-sorriso-site__search"><span><Icon name="search" />Ex.: Centro, São Paulo</span><Icon name="arrow" /></div><small>Encontre um atendimento perto de você.</small></div></div>
-          <div className="clinic-sorriso-site__portrait"><DemoImage src="/assets/hero-clinica-sorriso-recorte.webp" alt="Mulher sorrindo em uma composição ilustrativa da Clínica Sorriso" /></div><div className="clinic-sorriso-site__hero-aside"><strong>Especialistas em ortodontia.</strong><p>Atendimento personalizado para cuidar da saúde e da beleza do seu sorriso.</p></div><div className="clinic-sorriso-site__care"><div aria-hidden="true"><Icon name="person" /><Icon name="person" /><Icon name="person" /></div><p><strong>Cuidado próximo</strong><br />Para toda a família</p></div><ul className="clinic-sorriso-site__services" aria-label="Tratamentos apresentados na demonstração"><li>Implantes</li><li>Ortodontia</li><li>Clareamento</li></ul>
+        <section id="clinica-sorriso-inicio" aria-labelledby="clinic-sorriso-title">
+          <ClinicSorrisoHero
+            title="h1"
+            titleId="clinic-sorriso-title"
+            image={<DemoImage src="/assets/hero-clinica-sorriso-recorte.webp" alt="Mulher sorrindo em uma composição ilustrativa da Clínica Sorriso" />}
+            actions={<><DemoAnchor className="demo-hero__cta" icon="whatsapp">Agendar pelo WhatsApp</DemoAnchor><DemoAnchor className="demo-hero__link" href="#demo-tratamentos">Ver tratamentos</DemoAnchor></>}
+          />
         </section>
 
         <section className="clinic-sorriso-site__intro" aria-labelledby="demo-intro-title"><p className="clinic-sorriso-site__eyebrow">Sobre nós</p><h2 id="demo-intro-title">Cuidado próximo para cada sorriso.</h2><p>Combinamos especialistas em odontologia com atendimento personalizado para cada paciente sorrir com confiança.</p><DemoAnchor href="#demo-sobre">Conheça a clínica</DemoAnchor><div className="clinic-sorriso-site__intro-mark" aria-hidden="true"><Icon name="tooth" /></div></section>
