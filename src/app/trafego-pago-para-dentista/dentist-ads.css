@@ -1,0 +1,32 @@
+/* Complementos da página de tráfego pago. A base vem de dentist-site.css. */
+.ads-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); max-inline-size: 52rem; margin-inline: auto; }
+
+/* Busca ilustrativa. Cores fixas: a imagem é clara nos dois temas. */
+.ads-demo { display: grid; gap: 1rem; min-inline-size: 0; margin: 0; padding: clamp(1.25rem, 3vw, 2.25rem); border: 1px solid #d9e2df; border-radius: var(--radius-panel); background: #fff; color: #0f1f1b; box-shadow: var(--shadow-float); }
+.ads-demo p { margin: 0; }
+.ads-demo figcaption { color: #46594f; font-size: .8125rem; }
+.ads-demo__search { display: flex; align-items: center; gap: .75rem; padding: .85rem 1.25rem; border: 1px solid #d9e2df; border-radius: var(--radius-pill); }
+.ads-demo__search .icon { flex: none; inline-size: 1.25rem; block-size: 1.25rem; color: #17705a; }
+.ads-demo__ad { display: grid; gap: .5rem; padding: 1.25rem; border: 1px solid #a9dfcc; border-radius: var(--radius-card); background: #f2fffb; }
+.ads-demo__tag { font-size: .8125rem; font-weight: var(--weight-bold); }
+.ads-demo__site { display: flex; align-items: center; gap: .6rem; font-size: .875rem; }
+.ads-demo__site span { display: grid; place-items: center; inline-size: 1.75rem; block-size: 1.75rem; border-radius: 50%; background: #cff7ea; color: #124d41; }
+.ads-demo__site .icon { inline-size: 1rem; block-size: 1rem; }
+.ads-demo__title { color: #17705a; font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: var(--weight-semibold); letter-spacing: -.02em; line-height: 1.25; }
+.ads-demo__text { color: #46594f; font-size: .9375rem; }
+.ads-demo__ad ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: .25rem 0 0; padding: 0; list-style: none; }
+.ads-demo__ad li { padding: .3rem .8rem; border: 1px solid #a9dfcc; border-radius: var(--radius-pill); background: #fff; color: #17705a; font-size: .8125rem; font-weight: var(--weight-semibold); }
+.ads-demo__result { display: grid; gap: .6rem; padding-inline: 1.25rem; }
+.ads-demo__result i { block-size: .6rem; border-radius: var(--radius-pill); background: #e6ecea; }
+.ads-demo__result i:nth-child(1) { inline-size: 30%; }
+.ads-demo__result i:nth-child(2) { inline-size: 60%; block-size: .8rem; }
+.ads-demo__result i:nth-child(3) { inline-size: 85%; }
+.ads-demo__message { display: flex; align-items: center; justify-self: end; gap: .7rem; max-inline-size: 24rem; padding: .85rem 1.1rem; border-radius: 1.1rem 1.1rem .3rem 1.1rem; background: #124d41; color: #fff; font-size: .9375rem; line-height: 1.4; }
+.ads-demo__message .icon { flex: none; inline-size: 1.4rem; block-size: 1.4rem; color: #7fe3c6; }
+
+@media (min-width: 64rem) {
+  .dentist-example .ads-demo { grid-area: 1 / 2 / 5; }
+}
+@media (width < 48rem) {
+  .ads-plans { grid-template-columns: minmax(0, 1fr); }
+}

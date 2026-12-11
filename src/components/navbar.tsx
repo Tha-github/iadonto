@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { product } from "@/config/product";
-import { servicePages } from "@/config/service-pages";
+import { dentistSitePage } from "@/config/service-pages";
 import { landingContent } from "@/content/landing";
 import { Container, TextLink } from "./ui";
 import { Logo } from "./logo";
@@ -8,13 +8,16 @@ import { MobileMenu } from "./mobile-menu";
 import { NavbarCommercialLink } from "./navbar-commercial-link";
 import { ThemeToggle } from "./theme-toggle";
 
+// O menu superior só comporta uma página de serviço. As demais ficam no rodapé.
+const headerPages = [dentistSitePage];
+
 function NavLinks() {
   return (
     <ul className="nav-links">
       {landingContent.navigation.map(({ id, label }) => (
         <li key={id}><TextLink href={`/#${id}`}>{label}</TextLink></li>
       ))}
-      {servicePages.map(({ path, label }) => <li key={path}><TextLink href={path}>{label}</TextLink></li>)}
+      {headerPages.map(({ path, label }) => <li key={path}><TextLink href={path}>{label}</TextLink></li>)}
     </ul>
   );
 }

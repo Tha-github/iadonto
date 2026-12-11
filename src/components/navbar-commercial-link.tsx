@@ -1,13 +1,14 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { servicePages } from "@/config/service-pages";
 import { CtaLink } from "./ui";
 
 export function NavbarCommercialLink({ whatsapp }: { whatsapp: string | null }) {
   const pathname = usePathname();
-  const isDentistSite = pathname.startsWith("/site-para-dentista");
-  const href = isDentistSite ? "/site-para-dentista#investimento" : (whatsapp ?? "/#investimento");
-  const label = isDentistSite || !whatsapp ? "Ver investimento" : "Fale com a IAdonto";
+  const page = servicePages.find(({ path }) => pathname.startsWith(path));
+  const href = page ? `${page.path}#investimento` : (whatsapp ?? "/#investimento");
+  const label = page || !whatsapp ? "Ver investimento" : "Fale com a IAdonto";
 
   return <CtaLink href={href} className="navbar__cta">{label}</CtaLink>;
 }
