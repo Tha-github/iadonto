@@ -34,12 +34,34 @@ const graph = {
   ],
 };
 
+// Medição do Google Ads: só nesta página, por isso fica fora do layout compartilhado.
+const googleTag = `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'AW-18534935387');`;
+const whatsappConversion = String.raw`document.addEventListener('click', function (e) {
+  if (location.pathname.replace(/\/$/, '') !== '/trafego-pago-para-dentista') return;
+  var link = e.target.closest && e.target.closest('a[href*="wa.me"]');
+  if (!link || typeof gtag !== 'function') return;
+  gtag('event', 'conversion', {
+    send_to: 'AW-18534935387/J5T2CIm4rsodENvWkoZF',
+    value: 1.0,
+    currency: 'BRL'
+  });
+}, true);`;
+
 export default async function DentistAdsPage() {
   const nonce = await requestNonce();
   return (
-    <main id="inicio" className="dentist-site" tabIndex={-1}>
-      <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replaceAll("<", "\\u003c") }} />
-      <DentistAds whatsapp={product.links.whatsapp} />
-    </main>
+    <>
+      {/* eslint-disable-next-line @next/next/next-script-for-ga -- código oficial do Google Ads, restrito a esta rota */}
+      <script async nonce={nonce} src="https://www.googletagmanager.com/gtag/js?id=AW-18534935387" />
+      <script nonce={nonce} dangerouslySetInnerHTML={{ __html: googleTag }} />
+      <main id="inicio" className="dentist-site" tabIndex={-1}>
+        <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replaceAll("<", "\\u003c") }} />
+        <DentistAds whatsapp={product.links.whatsapp} />
+      </main>
+      <script nonce={nonce} dangerouslySetInnerHTML={{ __html: whatsappConversion }} />
+    </>
   );
 }
