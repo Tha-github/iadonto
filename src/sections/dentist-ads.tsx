@@ -13,12 +13,12 @@ const journey = [
 ] satisfies { title: string; description: string; icon: IconName }[];
 
 const benefits = [
-  { title: "Campanha no Google Ads", description: "Criamos e configuramos a campanha da sua clínica.", icon: "megaphone" },
+  { title: "Google Ads ou Meta Ads", description: "Campanha no Google ou no Instagram e Facebook. Escolhemos com você a melhor opção.", icon: "megaphone" },
   { title: "Anúncios na sua região", description: "A verba fica concentrada na área que você atende.", icon: "location" },
   { title: "Palavras-chave certas", description: "Buscas de quem já procura um dentista ou um tratamento.", icon: "search" },
   { title: "Textos dos anúncios", description: "Claros, diretos e revisados por você antes de publicar.", icon: "report" },
   { title: "Contato pelo WhatsApp", description: "O caminho do anúncio até a conversa é curto.", icon: "chat" },
-  { title: "Verba sob seu controle", description: "Você paga direto ao Google e decide quanto investir.", icon: "shield" },
+  { title: "Verba sob seu controle", description: "Você paga direto ao Google ou à Meta e decide quanto investir.", icon: "shield" },
 ] satisfies { title: string; description: string; icon: IconName }[];
 
 const process = [
@@ -36,9 +36,9 @@ export function DentistAds({ whatsapp }: { whatsapp: string | null }) {
       <section className="hero dentist-hero" aria-labelledby="ads-hero-title">
         <Container className="hero__grid">
           <div className="hero__content">
-            <Eyebrow>Google Ads para dentistas</Eyebrow>
+            <Eyebrow>Google Ads e Meta Ads para dentistas</Eyebrow>
             <h1 id="ads-hero-title" className="title-display">Tráfego pago para dentista: apareça para quem <em>já procura você.</em></h1>
-            <p className="text-lead">Anúncios no Google para pacientes da sua região. O contato chega direto no WhatsApp da clínica, e a verba vai direto para o Google.</p>
+            <p className="text-lead">Anúncios no Google Ads ou no Meta Ads (Instagram e Facebook) para pacientes da sua região. O contato chega direto no WhatsApp da clínica.</p>
           </div>
           <div className="dentist-hero__visual">
             {/* eslint-disable-next-line @next/next/no-img-element -- imagem transparente usada como recorte editorial do banner */}
@@ -101,7 +101,7 @@ export function DentistAds({ whatsapp }: { whatsapp: string | null }) {
           <ol className="dentist-steps dentist-steps--process" role="list">
             {process.map(({ title, description }) => <li key={title}><h3>{title}</h3><p className="text-body">{description}</p></li>)}
           </ol>
-          <div className="section__cta"><CtaLink href={contactHref("Olá! Quero começar uma campanha no Google para minha clínica.")} icon="whatsapp">{contactLabel}</CtaLink></div>
+          <div className="section__cta"><CtaLink href={contactHref("Olá! Quero começar uma campanha de anúncios para minha clínica.")} icon="whatsapp">{contactLabel}</CtaLink></div>
         </Container>
       </section>
 
@@ -115,9 +115,9 @@ export function DentistAds({ whatsapp }: { whatsapp: string | null }) {
       <section className="conversion" aria-labelledby="ads-cta-title">
         <Container>
           <div className="conversion__panel">
-            <h2 className="title-section" id="ads-cta-title">Sua clínica <em>no Google</em></h2>
+            <h2 className="title-section" id="ads-cta-title">Sua clínica <em>em destaque</em></h2>
             <p className="dentist-final-cta__description">Hoje alguém na sua região vai pesquisar por um dentista. Coloque a sua clínica entre as opções e receba o contato direto no WhatsApp.</p>
-            <CtaLink variant="light" href={contactHref("Olá! Quero anunciar minha clínica odontológica no Google.")} icon="whatsapp">{contactLabel}</CtaLink>
+            <CtaLink variant="light" href={contactHref("Olá! Quero anunciar minha clínica odontológica no Google ou no Instagram.")} icon="whatsapp">{contactLabel}</CtaLink>
           </div>
         </Container>
       </section>
