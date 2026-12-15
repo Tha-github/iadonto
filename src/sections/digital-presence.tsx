@@ -1,30 +1,55 @@
+import Image from "next/image";
+import { ClinicSorrisoHero } from "@/components/clinic-sorriso-hero";
+import { withBasePath } from "@/config/site";
+import "@/styles/demo-hero.css";
 import { Icon } from "@/components/icon";
 import { SectionHead } from "@/components/section-head";
 import { BadgeIcon, Container } from "@/components/ui";
 import { presenceChannels } from "@/content/commercial-details";
 
-// Representações gráficas das entregas. São decorativas e não exibem dados nem resultados.
 const visuals = {
   "Site profissional": (
-    <div className="channel-art channel-art--site" aria-hidden="true">
-      <div className="channel-art__browser"><i /><i /><i /><span /></div>
-      <div className="channel-art__page"><b /><span /><span /><em /></div>
-      <div className="channel-art__profile"><Icon name="location" /><span /><span /></div>
+    <div className="preview preview-site">
+      <div className="preview-brand"><Icon name="tooth" /> Clínica Sorriso</div>
+      <ClinicSorrisoHero
+        title="p"
+        image={<Image unoptimized src={withBasePath("/assets/hero-clinica-sorriso-recorte.webp")} alt="" width={320} height={420} />}
+        actions={<span className="demo-hero__cta">Agendar pelo WhatsApp<Icon name="whatsapp" /></span>}
+      />
     </div>
   ),
   "Google Meu Negócio": (
-    <div className="channel-art channel-art--content" aria-hidden="true">
-      {Array.from({ length: 6 }, (_, index) => <span key={index} />)}
+    <div className="preview preview-profile">
+      <div className="preview-photos">
+        {["equipe", "consulta"].map((photo) => (
+          <Image key={photo} unoptimized src={withBasePath(`/assets/demo-${photo}.jpg`)} width={240} height={120} alt="" />
+        ))}
+      </div>
+      <strong>Clínica Sorriso</strong>
+      <div>Clínica odontológica · Centro</div>
+      <div><b>Aberto</b> · Fecha às 18h</div>
+      <div className="preview-links">
+        <span><Icon name="phone" />Ligar</span>
+        <span><Icon name="location" />Rotas</span>
+        <span><Icon name="globe" />Site</span>
+      </div>
     </div>
   ),
   "Inteligência artificial": (
-    <div className="channel-art channel-art--ads" aria-hidden="true">
-      <div className="channel-art__ad"><span className="channel-art__avatar" /><span /><b /><em><Icon name="chat" /></em></div>
+    <div className="preview preview-chat">
+      <div className="preview-brand"><Icon name="whatsapp" /> Clínica Sorriso</div>
+      <div>Olá! Tem horário amanhã?</div>
+      <div>Oi! Temos às 10h e às 14h. Qual você prefere?</div>
+      <div>às 14h, por favor.</div>
     </div>
   ),
   "Google Ads": (
-    <div className="channel-art channel-art--ads" aria-hidden="true">
-      <div className="channel-art__ad"><span className="channel-art__avatar" /><span /><b /><em><Icon name="megaphone" /></em></div>
+    <div className="preview preview-ad">
+      <b>Patrocinado</b>
+      <div className="preview-brand"><Icon name="tooth" /><div>Clínica Sorriso<small>clinicasorriso.example</small></div></div>
+      <strong>Dentista no Centro | Clínica Sorriso</strong>
+      <div>Conheça nossos tratamentos e agende sua avaliação pelo WhatsApp.</div>
+      <div className="preview-sitelinks">Tratamentos · Como chegar</div>
     </div>
   ),
 } as const;
@@ -41,7 +66,7 @@ export function DigitalPresence() {
         <ul className="channel-grid" role="list">
           {presenceChannels.map(({ title, items }) => (
             <li className="channel-card" key={title}>
-              <div className="channel-card__visual">
+              <div className="channel-card__visual" aria-hidden="true">
                 {visuals[title as keyof typeof visuals]}
                 <BadgeIcon name={badges[title as keyof typeof badges]} className="channel-card__badge" />
               </div>
