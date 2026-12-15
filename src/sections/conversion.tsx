@@ -10,7 +10,7 @@ export function Conversion() {
           <h2 className="title-section" id="conversion-title">
             Enquanto sua clínica cuida dos pacientes, <em>a IAdonto cuida das novas oportunidades.</em>
           </h2>
-          <CtaLink href={product.links.whatsapp ?? "#investimento"} variant="light">{landingContent.hero.commercialCta}</CtaLink>
+          <CtaLink href={product.links.whatsapp ?? "#como-funciona"} variant="light">{landingContent.hero.commercialCta}</CtaLink>
         </div>
       </Container>
     </section>

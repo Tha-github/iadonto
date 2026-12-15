@@ -17,7 +17,6 @@ export const landingContent = {
     { id: "inicio", label: "Início" },
     { id: "como-funciona", label: "Como funciona" },
     { id: "funcionalidades", label: "Funcionalidades" },
-    { id: "investimento", label: "Investimento" },
     { id: "perguntas-frequentes", label: "Perguntas frequentes" },
   ],
 };

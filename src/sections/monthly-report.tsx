@@ -1,6 +1,7 @@
 import { SectionHead } from "@/components/section-head";
 import { BadgeIcon, Container, CtaLink } from "@/components/ui";
 import { monthlyReportExample as example } from "@/content/commercial-details";
+import { product } from "@/config/product";
 import { landingContent } from "@/content/landing";
 
 const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
@@ -23,7 +24,7 @@ export function MonthlyReport() {
         <SectionHead id="monthly-report-title" eyebrow="Relatórios" title="Saiba o que seu investimento está gerando." accent="está gerando." align="start">
           <p className="text-lead">Sua clínica recebe um relatório mensal pelo WhatsApp, com investimento, contatos e agendamentos reunidos na mesma mensagem.</p>
           <p className="text-body">A clínica informa quantos tratamentos fechou. Quando também informa o valor da receita, o relatório o apresenta como dado informado. Se houver apenas o número de tratamentos e um ticket médio, a receita aparece identificada como estimativa.</p>
-          <CtaLink href="#investimento">{landingContent.hero.commercialCta}</CtaLink>
+          <CtaLink href={product.links.whatsapp ?? "#como-funciona"}>{landingContent.hero.commercialCta}</CtaLink>
         </SectionHead>
         <figure className="report-card" aria-labelledby="report-example-title">
           <figcaption className="report-card__header">

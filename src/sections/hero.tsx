@@ -1,7 +1,7 @@
 import { getImageProps } from "next/image";
 import { DentalChairIllustration } from "@/components/dental-chair-illustration";
 import { Icon } from "@/components/icon";
-import { ButtonLink, Container, CtaLink, Eyebrow } from "@/components/ui";
+import { Container, CtaLink, Eyebrow } from "@/components/ui";
 import { product } from "@/config/product";
 import { withBasePath } from "@/config/site";
 import { landingContent } from "@/content/landing";
@@ -15,7 +15,7 @@ function HeroPhoto({ src, width, height, alt }: NonNullable<typeof landingConten
 }
 
 export function Hero() {
-  const { headline, description, commercialCta, demoCta, eyebrow } = landingContent.hero;
+  const { headline, description, commercialCta, eyebrow } = landingContent.hero;
   const photo = landingContent.heroImage;
 
   return (
@@ -26,8 +26,7 @@ export function Hero() {
           <h1 id="hero-title" className="title-display">{headline[0]} <em>{headline[1]}</em></h1>
           <p className="text-lead">{description}</p>
           <div className="hero__actions">
-            <CtaLink href={product.links.whatsapp ?? "#investimento"}>{commercialCta}</CtaLink>
-            <ButtonLink variant="secondary" href="#demonstracao">{demoCta}</ButtonLink>
+            <CtaLink href={product.links.whatsapp ?? "#como-funciona"}>{commercialCta}</CtaLink>
           </div>
         </div>
 

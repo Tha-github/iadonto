@@ -23,13 +23,12 @@ export function Footer() {
             <div className="site-footer__brand">
               <Link className="site-footer__badge" href="/#inicio" prefetch={false}><Logo decorative /><span>{product.brand}</span></Link>
               <p>{landingContent.description}</p>
-              <CtaLink href={whatsapp ?? "/#investimento"} variant="light">Fale com a IAdonto</CtaLink>
+              <CtaLink href={whatsapp ?? "/#como-funciona"} variant="light">Fale com a IAdonto</CtaLink>
             </div>
             <nav aria-label="Navegação do rodapé">
               <h2>Explore</h2>
               <ul role="list">
                 {landingContent.navigation.map(({ id, label }) => <li key={id}><TextLink href={`/#${id}`}>{label}</TextLink></li>)}
-                <li><TextLink href="/#demonstracao">Demonstração</TextLink></li>
                 {servicePages.map(({ path, label }) => <li key={path}><TextLink href={path}>{label}</TextLink></li>)}
               </ul>
             </nav>

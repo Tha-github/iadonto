@@ -9,8 +9,6 @@ export async function SiteStructuredData() {
   const organization = { "@id": id("organization") };
   const website = { "@id": id("website") };
   const service = { "@id": id("service") };
-  const offer = { "@id": id("investimento") };
-  const { monthlyFee, currency, dailyAdsMinimum } = product.pricing;
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
@@ -30,18 +28,9 @@ export async function SiteStructuredData() {
       {
         "@type": "Service", ...service, name: product.brand,
         serviceType: "Inteligência artificial e marketing digital para clínicas odontológicas",
-        description: searchContent.description, provider: organization, url: homeUrl, offers: offer,
+        description: searchContent.description, provider: organization, url: homeUrl,
         audience: { "@type": "Audience", audienceType: "Dentistas e clínicas odontológicas" },
-      },
-      {
-        "@type": "Offer", ...offer, url: offer["@id"], name: "Mensalidade IAdonto",
-        description: `Mensalidade do serviço. Anúncios a partir de R$ ${dailyAdsMinimum} por dia e tarifas do WhatsApp cobradas pela Meta à parte, em valores variáveis.`,
-        seller: organization, itemOffered: service,
-        priceSpecification: {
-          "@type": "UnitPriceSpecification", price: monthlyFee, priceCurrency: currency,
-          unitCode: "MON", unitText: "por mês",
-        },
-      },
+      }
     ],
   };
 

@@ -1,6 +1,7 @@
 import { SectionHead } from "@/components/section-head";
 import { Container, CtaLink } from "@/components/ui";
 import { clinicJourney } from "@/content/clinic-journey";
+import { product } from "@/config/product";
 import { landingContent } from "@/content/landing";
 
 export function ClinicProcess() {
@@ -12,7 +13,7 @@ export function ClinicProcess() {
         <div className="process-layout">
           <SectionHead id="clinic-process-title" eyebrow="Passo a passo" title={title} accent="Da primeira mensagem" align="start" className="process-layout__head">
             <p className="text-lead">{introduction}</p>
-            <CtaLink href="#investimento">{landingContent.hero.commercialCta}</CtaLink>
+            <CtaLink href={product.links.whatsapp ?? "#como-funciona"}>{landingContent.hero.commercialCta}</CtaLink>
           </SectionHead>
           <ol className="process-steps" role="list">
             {steps.map(({ title, text }, index) => (
