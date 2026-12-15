@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { requestNonce } from "@/config/request-nonce";
 import { SiteStructuredData } from "@/components/site-structured-data";
 import { product } from "@/config/product";
 import { homeUrl } from "@/config/site";
@@ -32,8 +33,28 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
+const googleTag = `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'AW-18534935387');`;
+const whatsappConversion = String.raw`document.addEventListener('click', function (e) {
+  if ((location.pathname.replace(/\/$/, '') || '/') !== '/') return;
+  var link = e.target.closest && e.target.closest('a[href*="wa.me"]');
+  if (!link || typeof gtag !== 'function') return;
+  gtag('event', 'conversion', {
+    send_to: 'AW-18534935387/emw0CIaRjc0dENvWkoZF',
+    value: 1.0,
+    currency: 'BRL'
+  });
+}, true);`;
+
+export default async function HomePage() {
+  const nonce = await requestNonce();
   return (
+    <>
+      {/* eslint-disable-next-line @next/next/next-script-for-ga -- código oficial do Google Ads, restrito a esta rota */}
+      <script async nonce={nonce} src="https://www.googletagmanager.com/gtag/js?id=AW-18534935387" />
+      <script nonce={nonce} dangerouslySetInnerHTML={{ __html: googleTag }} />
     <main id="inicio" tabIndex={-1}>
       <SiteStructuredData />
       <Hero />
@@ -45,5 +66,7 @@ export default function HomePage() {
       <Faq />
       <Conversion />
     </main>
+      <script nonce={nonce} dangerouslySetInnerHTML={{ __html: whatsappConversion }} />
+    </>
   );
 }
