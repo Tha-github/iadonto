@@ -1,22 +1,17 @@
 import Image from "next/image";
-import { ClinicSorrisoHero } from "@/components/clinic-sorriso-hero";
+import { ClinicSorrisoPreview } from "@/components/clinic-sorriso-preview";
 import { withBasePath } from "@/config/site";
 import "@/styles/demo-hero.css";
 import { Icon } from "@/components/icon";
 import { SectionHead } from "@/components/section-head";
-import { BadgeIcon, Container } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { presenceChannels } from "@/content/commercial-details";
 
 const visuals = {
   "Site profissional": (
-    <div className="preview preview-site">
-      <div className="preview-brand"><Icon name="tooth" /> Clínica Sorriso</div>
-      <ClinicSorrisoHero
-        title="p"
-        image={<Image unoptimized src={withBasePath("/assets/hero-clinica-sorriso-recorte.webp")} alt="" width={320} height={420} />}
-        actions={<span className="demo-hero__cta">Agendar pelo WhatsApp<Icon name="whatsapp" /></span>}
-      />
-    </div>
+    <figure className="dentist-browser">
+      <ClinicSorrisoPreview />
+    </figure>
   ),
   "Google Meu Negócio": (
     <div className="preview preview-profile">
@@ -54,8 +49,6 @@ const visuals = {
   ),
 } as const;
 
-const badges = { "Site profissional": "globe", "Google Meu Negócio": "location", "Inteligência artificial": "chat", "Google Ads": "megaphone" } as const;
-
 export function DigitalPresence() {
   return (
     <section className="section section--band section--tab digital-presence" id="presenca-digital" aria-labelledby="digital-presence-title">
@@ -68,7 +61,6 @@ export function DigitalPresence() {
             <li className="channel-card" key={title}>
               <div className="channel-card__visual" aria-hidden="true">
                 {visuals[title as keyof typeof visuals]}
-                <BadgeIcon name={badges[title as keyof typeof badges]} className="channel-card__badge" />
               </div>
               <h3>{title}</h3>
               <ul className="ring-list" role="list">

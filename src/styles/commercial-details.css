@@ -40,11 +40,8 @@
 }
 
 :root[data-theme="dark"] .channel-card__visual { background: linear-gradient(150deg, #173a30 0%, #11291f 100%); }
-.channel-card__badge { position: absolute; inset: var(--space-3) var(--space-3) auto auto; inline-size: 3rem; block-size: 3rem; }
-.channel-card__badge .icon { inline-size: 1.25rem; block-size: 1.25rem; }
 
 .channel-card__visual { container-type: inline-size; }
-.channel-card__visual .channel-card__badge { inset: 2cqi 2cqi auto auto; width: 12cqi; height: 12cqi; }
 .preview {
   width: 87%;
   overflow: hidden;
@@ -56,14 +53,7 @@
 }
 .preview-brand { display: flex; align-items: center; gap: 2cqi; font-weight: 600; }
 .preview-brand .icon { width: 6cqi; height: 6cqi; }
-.preview.preview-site .preview-brand { padding: 2cqi 4cqi; color: #15634f; }
-.preview.preview-site .demo-hero__inner { grid-template-columns: 58% 42%; gap: 0; padding: 0 4cqi; }
-.preview.preview-site .demo-hero__copy { text-align: left; justify-items: start; gap: 4cqi; }
-.preview.preview-site .demo-hero__title { font-size: 6.5cqi; }
-.preview.preview-site :is(.demo-hero__services, .demo-hero__lead, .demo-hero__eyebrow) { display: none; }
-.preview.preview-site .demo-hero__cta { font-size: 3cqi; }
-.preview.preview-site .demo-hero__portrait, .preview.preview-site .demo-hero__portrait img { height: 48cqi; }
-.preview.preview-site .demo-hero__portrait::before { width: 44cqi; }
+.channel-card__visual .dentist-browser { width: 94%; }
 .preview-profile { padding: 0 4cqi 3cqi; }
 .preview-photos { display: grid; grid-template-columns: 58fr 42fr; gap: .5cqi; margin: 0 -4cqi 2cqi; }
 .preview-photos img { width: 100%; height: 20cqi; object-fit: cover; object-position: center 38%; }

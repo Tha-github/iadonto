@@ -102,20 +102,6 @@
 .dentist-example__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
 .dentist-final-cta__description { max-inline-size: 56ch; text-wrap: pretty; }
 
-.dentist-browser {
-  position: relative;
-  container-type: inline-size;
-  min-inline-size: 0;
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid var(--control-line);
-  border-radius: clamp(.5rem, 1.5vw, 1rem);
-  background: var(--white);
-  color: var(--mint-900);
-  box-shadow: var(--shadow-float);
-}
-
-.dentist-browser .icon { inline-size: 1.6cqi; block-size: 1.6cqi; }
 /* Cobre a prévia inteira para que o clique em qualquer ponto abra a demonstração. */
 .dentist-browser__open {
   position: absolute;
@@ -128,32 +114,6 @@
   cursor: pointer;
 }
 .dentist-browser__open:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
-.dentist-browser figcaption {
-  display: grid;
-  grid-template-columns: 1fr minmax(0, 2fr) 1fr;
-  align-items: center;
-  gap: 1.5cqi;
-  padding: .9cqi 2.4cqi;
-  background: var(--mint-900);
-  color: var(--mint-50);
-  font-size: 1.2cqi;
-  text-align: end;
-}
-.dentist-browser__window { display: flex; gap: .55cqi; }
-.dentist-browser__window i { inline-size: .8cqi; block-size: .8cqi; background: var(--mint-300); border-radius: 50%; }
-.dentist-browser__window i:nth-child(2) { opacity: .65; }
-.dentist-browser__window i:nth-child(3) { opacity: .4; }
-.dentist-browser__address { border: 1px solid rgb(207 247 234 / .3); border-radius: var(--radius-pill); text-align: center; }
-
-.dentist-browser__nav { display: flex; align-items: center; justify-content: space-between; gap: 1.4cqi; padding: 1.4cqi 3.2cqi; background: var(--white); }
-.dentist-browser__brand { display: inline-flex; align-items: center; gap: .5cqi; font-size: 1.95cqi; white-space: nowrap; }
-.dentist-browser__brand .icon { inline-size: 2.25cqi; block-size: 2.25cqi; color: var(--green-700); }
-.dentist-browser__menu, .dentist-browser__actions { display: flex; align-items: center; gap: 1.45cqi; font-size: 1.1cqi; white-space: nowrap; }
-.dentist-browser__actions > span:first-child { display: inline-flex; align-items: center; gap: .35cqi; font-weight: var(--weight-bold); }
-.dentist-browser__actions > span:first-child .icon { inline-size: 1.35cqi; block-size: 1.35cqi; }
-.dentist-browser__cta { display: inline-flex; align-items: center; gap: .8cqi; border-radius: var(--radius-pill); padding: .62cqi .85cqi .62cqi 1.2cqi; background: var(--mint-900); color: var(--mint-50); font-size: 1.18cqi; font-weight: var(--weight-heavy); white-space: nowrap; }
-.dentist-browser__cta .icon { inline-size: 2cqi; block-size: 2cqi; padding: .36cqi; border-radius: 50%; background: var(--mint-300); color: var(--mint-900); }
-
 
 @media (min-width: 64rem) {
   .dentist-example {
@@ -237,6 +197,7 @@
   place-items: center;
   padding: clamp(.75rem, 3vw, 2rem);
   background: rgb(7 18 15 / .48);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   animation: demo-modal-in .22s ease-out both;
 }
@@ -249,23 +210,39 @@
 .demo-modal__window i:nth-child(3) { opacity: .4; }
 .demo-modal__address { min-inline-size: 0; overflow: hidden; padding: .4rem .75rem; border: 1px solid rgb(242 255 251 / .18); border-radius: var(--radius-pill); color: var(--mint-100); font-size: var(--size-small); text-align: center; text-overflow: ellipsis; white-space: nowrap; }
 .demo-modal__hint { color: rgb(242 255 251 / .68); font-size: .75rem; white-space: nowrap; }
-.demo-modal__viewport { min-block-size: 0; overflow: auto; overscroll-behavior: contain; scroll-behavior: smooth; background: #f5f4ec; }
-.demo-modal__viewport .clinic-sorriso-site { min-block-size: 100%; }
+.demo-modal__viewport { container-type: inline-size; min-block-size: 0; overflow: auto; overscroll-behavior: contain; scroll-behavior: smooth; background: #f5f4ec; }
+/* Scale the clinic independently of the modal controls. */
+.demo-modal__viewport .clinic-sorriso-site {
+  container-type: inline-size;
+  zoom: min(1, tan(atan2(100cqi, 64rem)));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 .demo-modal__close { display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; border: 1px solid rgb(255 255 255 / .26); border-radius: 50%; background: var(--white); color: var(--night); box-shadow: var(--shadow-float); cursor: pointer; transition: transform .2s ease, background-color .2s ease; }
 .demo-modal__close:hover { transform: translateY(-2px); background: var(--mint-100); }
 .demo-modal__close:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .demo-modal__close .icon { inline-size: 1.25rem; block-size: 1.25rem; }
 .demo-modal__loading { display: grid; place-items: center; min-block-size: 60vh; color: var(--text-muted); }
 @keyframes demo-modal-in { from { opacity: 0; } to { opacity: 1; } }
-@media (width < 48rem), (height < 34rem) {
-  /* Tela cheia no celular: o botão de fechar fica na barra superior. */
+@media (width < 64rem), (height < 34rem) {
   .demo-modal__backdrop { padding: 0; }
-  .demo-modal { position: relative; inline-size: 100%; block-size: 100vh; block-size: 100dvh; grid-template-rows: minmax(0, 1fr); }
-  .demo-modal__frame { border: 0; border-radius: 0; }
-  .demo-modal__chrome { grid-template-columns: auto minmax(0, 1fr); gap: .65rem; min-block-size: 3.5rem; padding: .5rem 4rem .5rem .9rem; }
-  .demo-modal__hint { display: none; }
-  .demo-modal__address { font-size: .72rem; }
-  .demo-modal__close { position: absolute; inset-block-start: .375rem; inset-inline-end: .5rem; inline-size: 2.75rem; block-size: 2.75rem; }
+  .demo-modal {
+    inline-size: 92vw;
+    block-size: 90vh;
+    block-size: min(90dvh, 100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 1rem);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: .75rem;
+  }
+  .demo-modal__frame { border-radius: 1rem; }
+  .demo-modal__chrome {
+    gap: 1.8vw;
+    padding: .5rem 2vw;
+    min-block-size: 2.5rem;
+  }
+  .demo-modal__window { gap: .8vw; }
+  .demo-modal__window i { inline-size: min(1.6vw, .65rem); block-size: min(1.6vw, .65rem); }
+  .demo-modal__address { padding: .3rem 1vw; font-size: min(2.65vw, .875rem); }
+  .demo-modal__hint { font-size: min(2.15vw, .75rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   .demo-modal__backdrop, .demo-modal__close { animation: none; transition: none; }
