@@ -3,7 +3,7 @@ import { Icon, type IconName } from "@/components/icon";
 import { SectionHead } from "@/components/section-head";
 import { BadgeIcon, ButtonLink, Container, CtaLink, Eyebrow } from "@/components/ui";
 import { withBasePath } from "@/config/site";
-import { dentistAdsBudgetItems, dentistAdsCampaignItems, dentistAdsOffer, dentistAdsQuestions } from "@/content/dentist-ads";
+import { dentistAdsQuestions } from "@/content/dentist-ads";
 
 const journey = [
   { title: "Pesquisa", description: "“Dentista perto de mim” no Google.", icon: "search" },
@@ -28,13 +28,9 @@ const process = [
   { title: "Campanha no ar", description: "Publicamos os anúncios e os contatos chegam no seu WhatsApp." },
 ];
 
-const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
-
 export function DentistAds({ whatsapp }: { whatsapp: string | null }) {
-  const contactHref = (message: string) => whatsapp ? `${whatsapp}?text=${encodeURIComponent(message)}` : "#investimento";
+  const contactHref = (message: string) => whatsapp ? `${whatsapp}?text=${encodeURIComponent(message)}` : "#exemplo-anuncio";
   const contactLabel = "Quero anunciar";
-  const campaign = money.format(dentistAdsOffer.campaign);
-  const dailyBudget = money.format(dentistAdsOffer.dailyBudget);
   return (
     <>
       <section className="hero dentist-hero" aria-labelledby="ads-hero-title">
@@ -42,13 +38,13 @@ export function DentistAds({ whatsapp }: { whatsapp: string | null }) {
           <div className="hero__content">
             <Eyebrow>Google Ads para dentistas</Eyebrow>
             <h1 id="ads-hero-title" className="title-display">Tráfego pago para dentista: apareça para quem <em>já procura você.</em></h1>
-            <p className="text-lead">Anúncios no Google para pacientes da sua região. São {campaign} por campanha, com verba a partir de {dailyBudget} por dia, paga direto ao Google.</p>
+            <p className="text-lead">Anúncios no Google para pacientes da sua região. O contato chega direto no WhatsApp da clínica, e a verba vai direto para o Google.</p>
           </div>
           <div className="dentist-hero__visual">
             {/* eslint-disable-next-line @next/next/no-img-element -- imagem transparente usada como recorte editorial do banner */}
             <img src={withBasePath("/assets/bannermobile.webp")} alt="Dentista sorrindo com instrumentos odontológicos" width={1152} height={1373} decoding="async" fetchPriority="high" />
           </div>
-          <div className="hero__actions"><CtaLink href="#investimento">Ver investimento</CtaLink><ButtonLink variant="secondary" href="#exemplo-anuncio">Ver exemplo</ButtonLink></div>
+          <div className="hero__actions"><CtaLink href={contactHref("Olá! Quero saber mais sobre tráfego pago para dentista.")} icon="whatsapp">{contactLabel}</CtaLink><ButtonLink variant="secondary" href="#exemplo-anuncio">Ver exemplo</ButtonLink></div>
         </Container>
       </section>
 
@@ -109,32 +105,7 @@ export function DentistAds({ whatsapp }: { whatsapp: string | null }) {
         </Container>
       </section>
 
-      <section className="section section--panel section--tab" id="investimento" aria-labelledby="ads-plans-title" tabIndex={-1}>
-        <Container>
-          <SectionHead id="ads-plans-title" eyebrow="Investimento" title="Quanto custa" accent="custa">
-            <p className="text-lead">São dois valores: o nosso trabalho na campanha e a verba dos anúncios, que vai direto para o Google.</p>
-          </SectionHead>
-          <ul className="dentist-plans ads-plans" role="list">
-            <li className="dentist-plan dentist-plan--featured" id="campanha">
-              <span className="dentist-plan__badge">Trabalho da IAdonto</span>
-              <h3>1 campanha</h3>
-              <p className="dentist-plan__price">{campaign}</p>
-              <p>por campanha</p>
-              <ul>{dentistAdsCampaignItems.map((item) => <li key={item}>{item}</li>)}</ul>
-              <ButtonLink href={contactHref(`Olá! Quero contratar uma campanha de Google Ads por ${campaign}.`)} variant="light">Quero esta campanha</ButtonLink>
-            </li>
-            <li className="dentist-plan">
-              <span className="dentist-plan__badge">Verba dos anúncios</span>
-              <h3>Paga direto ao Google</h3>
-              <p className="dentist-plan__price">{dailyBudget}</p>
-              <p>por dia, valor mínimo</p>
-              <ul>{dentistAdsBudgetItems.map((item) => <li key={item}>{item}</li>)}</ul>
-            </li>
-          </ul>
-        </Container>
-      </section>
-
-      <section className="section faq" aria-labelledby="ads-faq-title">
+      <section className="section section--panel section--tab faq" aria-labelledby="ads-faq-title">
         <Container>
           <SectionHead id="ads-faq-title" eyebrow="Dúvidas" title="Perguntas frequentes" accent="frequentes" />
           <FaqList name="dentist-ads-faq" questions={dentistAdsQuestions} />

@@ -1,6 +1,4 @@
 /* Complementos da página de tráfego pago. A base vem de dentist-site.css. */
-.ads-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); max-inline-size: 52rem; margin-inline: auto; }
-
 /* Busca ilustrativa. Cores fixas: a imagem é clara nos dois temas. */
 .ads-demo { display: grid; gap: 1rem; min-inline-size: 0; margin: 0; padding: clamp(1.25rem, 3vw, 2.25rem); border: 1px solid #d9e2df; border-radius: var(--radius-panel); background: #fff; color: #0f1f1b; box-shadow: var(--shadow-float); }
 .ads-demo p { margin: 0; }
@@ -26,7 +24,4 @@
 
 @media (min-width: 64rem) {
   .dentist-example .ads-demo { grid-area: 1 / 2 / 5; }
-}
-@media (width < 48rem) {
-  .ads-plans { grid-template-columns: minmax(0, 1fr); }
 }
