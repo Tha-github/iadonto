@@ -6,7 +6,7 @@ import { CtaLink } from "./ui";
 
 export function NavbarCommercialLink({ whatsapp }: { whatsapp: string | null }) {
   const pathname = usePathname();
-  const page = servicePages.find(({ path }) => pathname.startsWith(path));
+  const page = servicePages.find(({ path, hasPricing }) => hasPricing && pathname.startsWith(path));
   const href = page ? `${page.path}#investimento` : (whatsapp ?? "/#como-funciona");
   const label = page || !whatsapp ? "Ver investimento" : "Fale com a IAdonto";
 

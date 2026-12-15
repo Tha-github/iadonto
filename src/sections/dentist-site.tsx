@@ -5,7 +5,7 @@ import { FaqList } from "@/components/faq-list";
 import { Icon, type IconName } from "@/components/icon";
 import { SectionHead } from "@/components/section-head";
 import { BadgeIcon, ButtonLink, Container, CtaLink, Eyebrow } from "@/components/ui";
-import { dentistSitePlanBenefits, dentistSitePlans, dentistSiteQuestions } from "@/content/dentist-site";
+import { dentistSiteMonthlyServices, dentistSitePlanBenefits, dentistSitePlans, dentistSiteQuestions, dentistSiteSetupFee } from "@/content/dentist-site";
 import { withBasePath } from "@/config/site";
 
 const journey = [
@@ -63,7 +63,7 @@ export function DentistSite({ whatsapp }: { whatsapp: string | null }) {
           <div className="hero__content">
             <Eyebrow>Criação de sites odontológicos</Eyebrow>
             <h1 id="dentist-hero-title" className="title-display">Site para dentista que gera pacientes, <em>não só visitas.</em></h1>
-            <p className="text-lead">Preço fixo a partir de R$ 500, sem mensalidade obrigatória. Pronto em até 7 dias úteis, rápido no celular e com botão de WhatsApp em destaque.</p>
+            <p className="text-lead">A partir de R$ 90 por mês, com hospedagem e manutenção inclusas. Pronto em até 7 dias úteis, rápido no celular e com botão de WhatsApp em destaque.</p>
           </div>
           <div className="dentist-hero__visual"><DentistHeroImage /></div>
           <div className="hero__actions"><CtaLink href="#investimento">Ver investimento</CtaLink><ButtonLink variant="secondary" href="#exemplo-site">Ver exemplo</ButtonLink></div>
@@ -137,16 +137,16 @@ export function DentistSite({ whatsapp }: { whatsapp: string | null }) {
       <section className="section section--panel section--tab" id="investimento" aria-labelledby="dentist-plans-title" tabIndex={-1}>
         <Container>
           <SectionHead id="dentist-plans-title" eyebrow="Investimento" title="Quanto custa" accent="custa">
-            <p className="text-lead">Preço fixo, sem mensalidade obrigatória. Pague em 2x no Pix: metade na contratação e metade no mês seguinte.</p>
+            <p className="text-lead">Uma taxa de implantação de {money.format(dentistSiteSetupFee)}, paga uma vez, e uma mensalidade que já inclui hospedagem, SSL, melhorias no Google e nas IAs e manutenção.</p>
           </SectionHead>
           <ul className="dentist-plans" role="list">
             {dentistSitePlans.map((plan) => (
               <li className={`dentist-plan${"featured" in plan ? " dentist-plan--featured" : ""}`} id={`plano-${plan.id}`} key={plan.id}>
                 {"featured" in plan && <span className="dentist-plan__badge">Mais escolhido</span>}
                 <h3>{plan.label}</h3>
-                <p className="dentist-plan__price">{money.format(plan.price)}</p>
-                <p>2x de {money.format(plan.installment)} no Pix</p>
-                <ul><li>Home</li><li>{plan.pages}</li>{dentistSitePlanBenefits.map((benefit) => <li key={benefit}>{benefit}</li>)}{"featured" in plan && <li>Ajuda para criar o Perfil da Empresa no Google</li>}</ul>
+                <p className="dentist-plan__price">{money.format(plan.monthly)}<span>/mês</span></p>
+                <p>+ {money.format(dentistSiteSetupFee)} de implantação, uma vez</p>
+                <ul><li>Home</li><li>{plan.pages}</li>{dentistSitePlanBenefits.map((benefit) => <li key={benefit}>{benefit}</li>)}{dentistSiteMonthlyServices.map((service) => <li key={service}>{service}</li>)}{"featured" in plan && <li>Ajuda para criar o Perfil da Empresa no Google</li>}</ul>
                 <ButtonLink href={contactHref(`Olá! Tenho interesse no plano ${plan.label} para criação de um site odontológico.`)} aria-label={`${planLabel}: ${plan.label}`} variant={"featured" in plan ? "light" : "primary"}>{planLabel}</ButtonLink>
               </li>
             ))}

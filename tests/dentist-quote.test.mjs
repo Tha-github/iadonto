@@ -25,7 +25,7 @@ test("encodes answers in one WhatsApp text parameter at the configured origin", 
   assert.equal(quoteWhatsappHref("https://example.test/", answers), null);
 });
 
-test("matches each plan to the corresponding answer and Pix installment", () => {
+test("matches each plan to the corresponding answer and monthly price", () => {
   assert.deepEqual(dentistSitePlans.map(({ label }) => label), quantityOptions.slice(0, 3));
-  assert.deepEqual(dentistSitePlans.map(({ price, installment }) => [price, installment]), [[500, 250], [700, 350], [800, 400]]);
+  assert.deepEqual(dentistSitePlans.map(({ monthly }) => monthly), [90, 110, 147]);
 });

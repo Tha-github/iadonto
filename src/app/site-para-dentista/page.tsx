@@ -3,7 +3,7 @@ import { requestNonce } from "@/config/request-nonce";
 import { product } from "@/config/product";
 import { dentistSitePage } from "@/config/service-pages";
 import { homeUrl } from "@/config/site";
-import { dentistSitePlans, dentistSiteSearch } from "@/content/dentist-site";
+import { dentistSitePlans, dentistSiteSearch, dentistSiteSetupFee } from "@/content/dentist-site";
 import { DentistSite } from "@/sections/dentist-site";
 
 const canonical = new URL(dentistSitePage.path, homeUrl).href;
@@ -26,8 +26,12 @@ const graph = {
     { "@type": "Organization", "@id": organizationId, name: product.brand, url: homeUrl },
     { "@type": "WebPage", "@id": `${canonical}#webpage`, url: canonical, name: title, description, inLanguage: product.locale, isPartOf: { "@id": `${homeUrl}#website` }, mainEntity: { "@id": serviceId }, breadcrumb: { "@id": breadcrumbId } },
     { "@type": "Service", "@id": serviceId, name: "Criação de site para dentista", description, provider: { "@id": organizationId }, offers: offerIds, audience: { "@type": "Audience", audienceType: "Dentistas e clínicas odontológicas" } },
-    ...dentistSitePlans.map(({ label, price }, index) => ({
-      "@type": "Offer", ...offerIds[index], url: offerIds[index]["@id"], name: label, price, priceCurrency: "BRL", itemOffered: { "@id": serviceId },
+    ...dentistSitePlans.map(({ label, monthly }, index) => ({
+      "@type": "Offer", ...offerIds[index], url: offerIds[index]["@id"], name: label, itemOffered: { "@id": serviceId },
+      priceSpecification: [
+        { "@type": "UnitPriceSpecification", price: monthly, priceCurrency: "BRL", unitCode: "MON", unitText: "por mês" },
+        { "@type": "PriceSpecification", name: "Taxa de implantação", price: dentistSiteSetupFee, priceCurrency: "BRL" },
+      ],
     })),
     { "@type": "BreadcrumbList", "@id": breadcrumbId, itemListElement: [
       { "@type": "ListItem", position: 1, name: "Início", item: homeUrl },

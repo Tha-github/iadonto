@@ -38,7 +38,7 @@ jobs:
           GOOGLE_ADS_CONVERSION_LABEL: ${{ vars.GOOGLE_ADS_CONVERSION_LABEL }}
       # Sem esta cópia, o endereço com barra no final cai no 404, que é noindex.
       - run: |
-          for page in site-para-dentista trafego-pago-para-dentista; do
+          for page in site-para-dentista trafego-pago-para-dentista ia-no-whatsapp-para-dentista; do
             mkdir -p "out/$page"
             cp "out/$page.html" "out/$page/index.html"
           done

@@ -92,6 +92,7 @@
 .dentist-plan__badge { align-self: start; padding: .25rem .6rem; border-radius: var(--radius-pill); background: var(--mint-100); color: var(--mint-900); font-weight: var(--weight-bold); font-size: var(--size-small); }
 .dentist-plan__price { color: var(--accent); font-size: clamp(1.95rem, 3vw, 3.15rem); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-title); line-height: 1.1; }
 .dentist-plan--featured .dentist-plan__price { color: var(--mint-300); }
+.dentist-plan__price span { margin-inline-start: .15em; font-size: .45em; font-weight: var(--weight-semibold); letter-spacing: 0; }
 .dentist-plan ul { padding-inline-start: 1.25rem; margin-block: var(--space-2); }
 .dentist-plan .button { margin-block-start: auto; margin-block-end: 3px; justify-content: center; padding-inline: var(--space-4); }
 .dentist-plan p:has(+ .button) { padding-block-end: var(--space-3); }
